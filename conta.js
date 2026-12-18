@@ -41,6 +41,8 @@
     fila.push({ tipo, dados: dados || null, dia: hojeISO(), anon_id: anon, plataforma: plataforma() });
     guardaFila(); envia();
   };
+  // O app registra a abertura antes deste arquivo carregar; conta aqui uma vez por abertura
+  window.__track('abertura');
   window.addEventListener('online', envia);
   setTimeout(envia, 3000);
 
@@ -91,6 +93,7 @@
   // ---------- Tela da conta (aba Eu)
   function desenha() {
     const el = $('#conta'); if (!el) return;
+    if (!user && !(CFG.login || location.hash === '#entrar')) { el.innerHTML = ''; return; }
     if (!user) {
       el.innerHTML = `<div class="card" style="padding:20px;display:grid;gap:12px;margin-bottom:8px;background:linear-gradient(160deg,#FFFFFF,#EEF4F8)">
         <span class="kick" style="color:var(--agua)">Sua conta</span>
