@@ -317,7 +317,7 @@ select{height:46px;border-radius:14px;border:1px solid var(--line);background:va
 <h2 class="serif" style="font-size:27px">Palavra diária</h2>
 <label for="hora" style="font-size:14px;color:var(--mute)">Horário em que a palavra chega no seu celular</label>
 <select id="hora"><option>05:30</option><option>06:00</option><option selected>06:30</option><option>07:00</option><option>08:00</option><option>12:00</option><option>21:00</option></select>
-<p style="font-size:13px;color:var(--mute)">A notificação diária funciona na versão instalada pela loja de aplicativos.</p>
+<div id="pushBox" style="display:grid;gap:8px;margin-top:10px"></div>
 </div>
 <div class="sec">
 <h2 class="serif" style="font-size:27px">Versões bíblicas citadas</h2>
@@ -922,5 +922,6 @@ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;setTimeout(saiSp
 <script src="vendor/supabase.js"></script>
 <script src="conta.js"></script>
 <script src="native.js"></script>
+<script src="push.js"></script>
 </body>
 </html>
