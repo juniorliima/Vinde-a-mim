@@ -1,0 +1,14 @@
+/* Ajustes para celulares com entalhe (notch) e barra de gestos */
+.view{padding-top:calc(30px + env(safe-area-inset-top))}
+nav.abas{padding-bottom:calc(10px + env(safe-area-inset-bottom));height:calc(74px + env(safe-area-inset-bottom))}
+#app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.full>div:first-child,#leitor .ltop{padding-top:env(safe-area-inset-top)}
+#leitor .ltop{padding-top:calc(10px + env(safe-area-inset-top))}
+#stories .barras{top:calc(14px + env(safe-area-inset-top))}
+#stories .sthead{top:calc(28px + env(safe-area-inset-top))}
+#stories .stbase{bottom:calc(34px + env(safe-area-inset-bottom))}
+.folha{padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+.vbar{bottom:calc(24px + env(safe-area-inset-bottom))}
+html.nativo body{-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+html.nativo input,html.nativo textarea{-webkit-user-select:text;user-select:text}
+html.nativo .ltxt{-webkit-user-select:text;user-select:text}

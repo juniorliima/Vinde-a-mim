@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBFAF7">
+<title>Vinde a Mim</title>
+<meta name="claude:search" content="Protótipo funcional de um aplicativo devocional cristão chamado Vinde a Mim, em visual claro e delicado inspirado em água viva. A pessoa lê a palavra do dia em stories com céu suave e ondas, escolhe como está se sentindo, estuda os 66 livros da Bíblia por divisões, explora um mapa bíblico com bandeiras e segue jornadas de leitura. Semelhante a apps como Glorify e YouVersion.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vinde a Mim">
+<link href="fonts.css" rel="stylesheet">
+<link href="app.css" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#FBFAF7;--card:#FFFFFF;--line:#ECE6DC;--ink:#1E2430;--soft:#3D4452;--mute:#6E7480;--ouro:#B8913F;--ouroT:#8A6A2B;--agua:#2E6A8E;--aguaT:#EAF2F7;--brisa:#9CC0DA;--serif:'Literata',Georgia,serif;--sombra:0 1px 2px #1E243008,0 8px 24px #1E24300D}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#F1EEE8;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+button:focus-visible,a:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--agua);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+.serif{font-family:var(--serif);font-weight:500}
+.serif,h1,h2,h3,.ceu .verso,.resp .t,.slide .g,.dn,.indB .st,.ltit,.lcab .num,.marca,.sub i,.capa,[style*="var(--serif)"]{font-size-adjust:.43;font-optical-sizing:auto}
+.ltit small,.kick{font-size-adjust:none}
+h1,h2,h3,.slide .g,.ceu .verso{letter-spacing:-.015em}
+.kick{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ouroT)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#splash{position:fixed;inset:0;z-index:50;background:radial-gradient(110% 65% at 50% 42%,#FFFFFF 0%,#F8F5EF 55%,#ECF2F7 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .9s,transform .9s;overflow:hidden}
+#splash.fora{opacity:0;transform:scale(1.04);pointer-events:none}
+.raio{position:absolute;left:50%;top:0;width:2px;margin-left:-1px;height:50%;background:linear-gradient(#B8913F00,#D9B86A 70%,#FFF6DC);transform-origin:top;animation:raio 1.3s cubic-bezier(.5,0,.2,1) .2s both,somepor .6s ease-in 1.5s forwards;filter:drop-shadow(0 0 6px #E9CF94)}
+.halo{position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,#FBEFD2 0%,#FBEFD200 62%);opacity:0;animation:halo 2.6s ease-out 1.2s both}
+.marca{position:relative;display:flex;align-items:baseline;font-family:var(--serif);font-weight:500;font-size:60px;line-height:1;color:var(--ink);letter-spacing:-.005em;white-space:nowrap}
+.marca svg.vm{width:52px;height:61px;margin:0 -1px -11.6px 0;overflow:visible}
+.vm .corpo{clip-path:inset(0 0 100% 0);animation:desenha 1.05s cubic-bezier(.6,0,.2,1) 1.25s forwards}
+.vm .brilho{clip-path:inset(0 0 100% 0);animation:desenha 1.05s cubic-bezier(.6,0,.2,1) 1.25s forwards}
+.vm .gota{opacity:0;transform:translateY(-14px);transform-box:fill-box;transform-origin:center;animation:gota .7s cubic-bezier(.5,0,.6,1.4) 2.25s forwards}
+.marca .nome span{display:inline-block;opacity:0;filter:blur(6px);transform:translateY(8px);animation:letra .9s cubic-bezier(.2,.7,.2,1) forwards}
+.anelS{position:absolute;left:27px;bottom:-22px;width:22px;height:7px;margin-left:-11px;border-radius:50%;border:1.5px solid #9CC0DA;opacity:0;animation:onda 2.2s ease-out forwards}
+.sub{margin-top:34px;text-align:center;display:grid;gap:6px;opacity:0;animation:surge 1s ease-out 3.5s forwards}
+.sub i{font-family:var(--serif);font-size:22px;color:var(--agua)}
+.sub b{font-size:11px;font-weight:600;letter-spacing:.22em;color:var(--ouroT)}
+@keyframes raio{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes somepor{to{opacity:0}}
+@keyframes halo{0%{opacity:0;transform:scale(.4)}40%{opacity:1}100%{opacity:.55;transform:scale(1)}}
+@keyframes desenha{to{clip-path:inset(0 0 -10% 0)}}
+@keyframes gota{60%{opacity:1;transform:translateY(2px)}100%{opacity:1;transform:none}}
+@keyframes letra{to{opacity:1;filter:none;transform:none}}
+@keyframes onda{0%{opacity:0;transform:scale(.3)}15%{opacity:.9}100%{opacity:0;transform:scale(9)}}
+@keyframes surge{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+<div id="splash" role="button" tabindex="0" aria-label="Abrir o aplicativo">
+<span class="raio" aria-hidden="true"></span><span class="halo" aria-hidden="true"></span>
+<div class="marca" aria-label="Vinde a Mim">
+<svg class="vm" viewBox="0 0 100 116" aria-hidden="true"><defs><linearGradient id="vOuro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E2C47E"/><stop offset=".55" stop-color="#B8913F"/><stop offset="1" stop-color="#8A6A2B"/></linearGradient><linearGradient id="vLuz" gradientUnits="userSpaceOnUse" x1="-60" y1="0" x2="-10" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#FFF8E6" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="190 0" dur="1.4s" begin="2.5s" fill="freeze"/></linearGradient></defs>
+<g class="corpo" fill="url(#vOuro)"><path d="M18 13 L33 13 L58.6 75.9 L85 13 L89 13 L53 94 L51 94 Z"/><rect x="11" y="10.6" width="29" height="2.6" rx="1"/><rect x="79" y="10.6" width="17" height="2.4" rx="1"/></g>
+<g class="brilho" fill="url(#vLuz)"><path d="M18 13 L33 13 L58.6 75.9 L85 13 L89 13 L53 94 L51 94 Z"/></g>
+<path class="gota" d="M52 100 C52 100 46.5 106.4 46.5 109.4 A5.5 5.5 0 0 0 57.5 109.4 C57.5 106.4 52 100 52 100 Z" fill="#2E6A8E"/>
+</svg><span class="nome"><span style="animation-delay:2.45s">i</span><span style="animation-delay:2.52s">n</span><span style="animation-delay:2.59s">d</span><span style="animation-delay:2.66s">e</span><span style="animation-delay:2.73s">&nbsp;</span><span style="animation-delay:2.80s">a</span><span style="animation-delay:2.87s">&nbsp;</span><span style="animation-delay:2.94s">M</span><span style="animation-delay:3.01s">i</span><span style="animation-delay:3.08s">m</span></span>
+<span class="anelS" style="animation-delay:2.55s"></span><span class="anelS" style="animation-delay:2.85s"></span><span class="anelS" style="animation-delay:3.2s"></span>
+</div>
+<p class="sub"><i>…e eu vos aliviarei.</i><b>MATEUS 11:28</b></p>
+</div>
+
+<style>
+#app{max-width:480px;margin:0 auto;min-height:100dvh;background:var(--bg);position:relative;padding-bottom:96px}
+.view{display:none;padding:30px 20px 24px;animation:surge .45s ease-out both}
+.view.on{display:block}
+.topo{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:22px}
+.topo h1{font-family:var(--serif);font-weight:500;font-size:38px;line-height:1.05;letter-spacing:-.01em}
+.data{font-size:13px;color:var(--mute);margin-bottom:2px}
+.data::first-letter{text-transform:uppercase}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--sombra)}
+.sec{margin-top:32px;display:grid;gap:12px}
+.btn{height:50px;border-radius:25px;padding:0 22px;font-weight:500;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.prim{background:var(--agua);color:#fff;box-shadow:0 6px 18px #2E6A8E33}
+.leve{background:#FFFFFFCC;border:1px solid var(--line);color:var(--ink);backdrop-filter:blur(8px)}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:14px;padding:12px 18px;border-radius:16px;z-index:60;max-width:88vw;text-align:center;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+.ceuBg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.po{position:absolute;top:-10px;width:3px;height:3px;border-radius:50%;background:var(--ouro);opacity:.7;animation:po linear infinite}
+.anel{position:absolute;border-radius:50%;border:1px solid #9CC0DA;opacity:0;animation:anel 6s ease-out infinite}
+@keyframes po{0%{transform:translateY(0);opacity:0}20%{opacity:.7}100%{transform:translateY(860px);opacity:0}}
+@keyframes anel{0%{transform:scale(.2);opacity:0}15%{opacity:.7}100%{transform:scale(1);opacity:0}}
+</style>
+<div id="app">
+
+<section class="view on" id="v-hoje" aria-label="Hoje">
+<style>
+.ceu{position:relative;overflow:hidden;border-radius:30px;min-height:360px;padding:28px 24px 24px;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;border:1px solid #FFFFFF;box-shadow:0 2px 4px #1E24300A,0 18px 40px #2E6A8E1A}
+.ceu>*:not(.ceuBg){position:relative}
+.ceu .verso{font-family:var(--serif);font-size:30px;line-height:1.2;color:var(--ink)}
+.ceu .ref{font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--agua)}
+.ceu .btn{align-self:flex-start;margin-top:8px}
+.sent{display:flex;flex-wrap:wrap;gap:8px}
+.sgrp{width:100%;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:6px 0 0}
+.sent button{height:44px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--soft);font-size:14px;display:flex;align-items:center;gap:8px;padding:0 16px;transition:all .2s}
+.sent button::before{content:'';width:8px;height:8px;border-radius:4px;background:var(--c);flex:none;opacity:.55}
+.sent button[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 11%,#fff);color:var(--ink);font-weight:500}
+.sent button[aria-pressed=true]::before{opacity:1}
+.cand{padding:20px;display:grid;gap:16px;position:relative;overflow:hidden}
+.cTop{display:flex;align-items:center;gap:14px}
+.lampa{position:relative;width:88px;height:88px;flex:none}
+.lampa svg{position:absolute;inset:0;overflow:visible}
+.lampa .glow{position:absolute;left:44px;top:30px;width:140px;height:140px;margin:-70px;border-radius:50%;background:radial-gradient(circle,#FFE3A0 0%,#FFE3A000 64%);transition:opacity .9s,transform .9s}
+.fl{transform-box:fill-box;transform-origin:50% 100%;animation:fl 1.6s ease-in-out infinite alternate}
+@keyframes fl{0%{transform:rotate(-2.5deg) scaleY(.96)}100%{transform:rotate(2.5deg) scaleY(1.05)}}
+.semana{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.semana span{display:grid;justify-items:center;gap:5px;font-size:11px;color:var(--mute)}
+.semana i{width:32px;height:32px;border-radius:16px;border:1.5px solid #E6DFD3;display:flex;align-items:center;justify-content:center}
+.semana i.on{background:radial-gradient(circle at 50% 62%,#FFF5D8,#E8C57A);border-color:#E0BD72}
+.semana i.hj{box-shadow:0 0 0 3px #2E6A8E22;border-color:var(--agua)}
+.liBtn{height:54px;border-radius:27px;width:100%;font-size:16px;font-weight:600}
+.liBtn.feito{background:var(--aguaT);color:var(--agua);box-shadow:none}
+.marco{font-size:13px;color:var(--mute);display:grid;gap:6px}
+.faisca{position:fixed;width:7px;height:7px;border-radius:50%;background:#F2C766;box-shadow:0 0 8px #F7D98A;pointer-events:none;z-index:70;animation:faisca 1.2s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes faisca{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.jjHoje{display:flex;align-items:center;gap:14px;padding:16px;width:100%;text-align:left}
+.jjIco{width:44px;height:44px;border-radius:14px;background:#F6EEDD;display:flex;align-items:center;justify-content:center;flex:none}
+.resp{padding:24px;display:grid;gap:12px}
+.resp .t{font-family:var(--serif);font-size:24px;line-height:1.3}
+.resp .r{font-size:12px;font-weight:600;letter-spacing:.12em;color:var(--agua)}
+.resp .p{font-size:15px;color:var(--soft);border-top:1px solid var(--line);padding-top:12px}
+.ind{display:flex;gap:16px;align-items:center;padding:16px;text-align:left;width:100%}
+.capa{width:56px;height:80px;flex:none;border-radius:6px;background:linear-gradient(160deg,#F4EFE6,#E4ECF3);border:1px solid var(--line);color:var(--ink);display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--serif);font-weight:600;font-size:12px;line-height:1.1;padding:4px}
+.luz{display:flex;align-items:center;gap:16px;padding:18px}
+.lamp{width:52px;height:52px;border-radius:50%;flex:none;background:radial-gradient(circle,#FFF7E3 0%,#E9CF94 35%,#E9CF9400 72%)}
+</style>
+<div class="topo">
+<div><p class="data" id="hojeData"></p><h1 id="saud">Bom dia.</h1></div>
+<svg width="26" height="30" viewBox="0 0 100 116" aria-hidden="true"><path d="M18 13 L33 13 L58.6 75.9 L85 13 L89 13 L53 94 L51 94 Z" fill="#B8913F"/><path d="M52 100 C52 100 46.5 106.4 46.5 109.4 A5.5 5.5 0 0 0 57.5 109.4 C57.5 106.4 52 100 52 100 Z" fill="#2E6A8E"/></svg>
+</div>
+<div class="ceu" id="heroCeu">
+<p class="kick" id="heroKick">Versículo do dia</p>
+<p class="verso" id="heroVerso"></p>
+<p class="ref" id="heroRef"></p>
+<button class="btn prim" id="abrirStories">Abrir a palavra de hoje</button>
+<button class="btn leve" id="lerCap" style="margin-top:0">Ler o capítulo inteiro</button>
+</div>
+<div class="sec"><div class="card cand" id="cand"></div></div>
+<div class="sec">
+<h2 class="serif" style="font-size:29px">Como você está hoje?</h2>
+<div class="sent" id="sent"></div>
+<div class="card resp" id="resp"></div>
+</div>
+<style>
+.pv{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;padding:2px 2px 8px;margin:0 -20px;padding-left:20px;padding-right:20px;scrollbar-width:none}
+.pv::-webkit-scrollbar{display:none}
+.pv>*,#pvExtra>*{flex:0 0 84%;scroll-snap-align:start;margin:0!important}
+.pv .jjHoje{min-height:118px;width:100%}
+.pv>*[style*="display:none"]{display:none!important}
+
+</style>
+<div id="guiaHoje" style="display:none"></div>
+<div class="sec"><p class="kick">Para você hoje</p><div class="pv" id="pv">
+<div id="jjHojeSec"></div>
+<div id="pvExtra" style="display:contents"></div>
+</div></div>
+<style>
+.indc{overflow:hidden;padding:0}
+.indPal{position:relative;height:250px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.indPal .capaG{width:132px;aspect-ratio:2/3;border-radius:3px 6px 6px 3px;overflow:hidden;box-shadow:-6px 0 0 -3px #00000014 inset,0 2px 4px #1E243026,0 22px 40px #1E24303D;transform:perspective(700px) rotateY(-10deg);animation:surge .6s ease-out both}
+.indPal .capaG img,.estante .mini img{display:block;width:100%;height:100%;object-fit:cover}
+.indB{padding:20px 22px 22px;display:grid;gap:8px}
+.indB h3{font-family:var(--serif);font-weight:600;font-size:31px;line-height:1.05}
+.indB .st{font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.3;color:var(--soft)}
+.indB .au{font-size:13px;color:var(--mute)}
+.indB .tx{font-size:15px;color:var(--soft);border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+.indAc{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.estante{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 10px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.estante::-webkit-scrollbar{display:none}
+.estante button{flex:none;width:84px;display:grid;gap:8px;text-align:left;scroll-snap-align:start}
+.estante .mini{aspect-ratio:2/3;border-radius:2px 4px 4px 2px;overflow:hidden;box-shadow:0 1px 2px #1E24301F,0 8px 16px #1E243024;transition:transform .2s}
+.estante .mini svg{display:block;width:100%;height:100%}
+.estante button[aria-pressed=true] .mini{transform:translateY(-4px);box-shadow:0 0 0 2px var(--ouro),0 10px 20px #1E243030}
+.estante span.n{font-size:11px;line-height:1.3;color:var(--soft)}
+</style>
+<div class="sec" id="indSec"></div>
+
+</section>
+
+<section class="view" id="v-estudo" aria-label="Estudo">
+<style>
+.seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border-radius:24px;background:#F1EDE6;margin-bottom:16px}
+.seg button{height:42px;border-radius:20px;font-size:14px;font-weight:500;color:var(--mute);transition:all .2s}
+.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px #1E243014}
+.div{margin-bottom:10px;overflow:hidden}
+.div>button{width:100%;min-height:68px;padding:0 18px;display:flex;align-items:center;gap:14px;text-align:left}
+.ico{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.ico i{width:10px;height:10px;border-radius:3px}
+.dn{font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.1;display:block}
+.ds{font-size:12px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 18px}
+.chips button{height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line);background:var(--bg);color:var(--soft);font-size:13px}
+.chips button:hover{border-color:var(--agua);color:var(--agua)}
+</style>
+<div class="topo"><div><p class="kick">Estudo</p><h1>A Bíblia por partes</h1><p style="font-size:13px;color:var(--mute);margin-top:6px">66 livros · 39 no Antigo · 27 no Novo Testamento</p></div></div>
+<style>
+.descob{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.descob button{padding:16px;text-align:left;display:grid;gap:6px;align-content:start;min-height:118px}
+.descob .big{grid-column:1/-1;min-height:0;background:linear-gradient(150deg,#FBF4E4,#F2E4C6);border-color:#EAD9B3;display:flex;align-items:center;gap:16px}
+.descob .ic{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--aguaT)}
+.descob .t{font-family:var(--serif);font-weight:600;font-size:18px;line-height:1.15;font-size-adjust:.43}
+.descob .s{font-size:12px;color:var(--mute);line-height:1.4}
+</style>
+<div class="descob">
+<button class="card big" id="dMil"><span class="ic" style="width:54px;height:54px;border-radius:18px;background:#fff"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#B8913F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg></span><span style="display:grid;gap:4px;flex:1"><span class="t" style="font-size:22px">Conheça os milagres de Jesus</span><span class="s">19 histórias contadas de forma simples, com o lugar no mapa</span></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2E6A8E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<button class="card" id="dGuia"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2E6A8E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg></span><span class="t">Primeira vez com a Bíblia?</span><span class="s">Entenda como ela funciona e por onde começar</span></button>
+<button class="card" id="dBusca"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2E6A8E" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span><span class="t">Buscar na Bíblia</span><span class="s">Por palavra ou por referência</span></button>
+<button class="card" id="dGrif"><span class="ic" style="background:#F6EEDD"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B8913F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg></span><span class="t">Versículos grifados</span><span class="s" id="dGrifN">Os que você marcou na leitura</span></button>
+<button class="card" id="dPlano"><span class="ic" style="background:#F6EEDD"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B8913F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="t">Bíblia em 1 ano</span><span class="s">Cerca de 3 capítulos por dia</span></button>
+</div>
+<button class="card cont" id="continuar"></button>
+<div class="seg" id="seg"><button data-t="at" aria-pressed="true">Antigo Testamento</button><button data-t="nt" aria-pressed="false">Novo Testamento</button></div>
+<div id="divs"></div>
+</section>
+
+<section class="view" id="v-milagres" aria-label="Milagres"><div id="milTab"><p style="padding:40px;text-align:center;color:var(--mute)">Carregando…</p></div></section>
+
+<section class="view" id="v-mapa" aria-label="Mapa">
+<style>
+.mseg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px;border-radius:24px;background:#F1EDE6;margin-bottom:14px}
+.mseg button{height:42px;border-radius:20px;font-size:14px;font-weight:500;color:var(--mute);transition:all .2s}
+.mseg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px #1E243014}
+.mapa{position:relative;width:100%;border-radius:26px;border:1px solid var(--line);box-shadow:var(--sombra);overflow-x:auto;overflow-y:hidden;background:#E3EEF5;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.mapa::-webkit-scrollbar{display:none}
+.mcv{position:relative}
+.mcv svg{display:block;width:100%;height:auto}
+.pt{position:absolute;width:34px;height:34px;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;z-index:3}
+.pt i{width:11px;height:11px;border-radius:50%;background:var(--agua);border:2px solid #fff;box-shadow:0 1px 3px #1E243050;transition:all .2s}
+.pt.ts i{width:16px;height:16px;background:var(--ouro)}
+.pt[aria-pressed=true] i{width:16px;height:16px;background:var(--ouro)}
+.pt[aria-pressed=true]::before{content:'';position:absolute;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--ouro);animation:pulso 1.8s ease-out infinite}
+@keyframes pulso{0%{transform:scale(1);opacity:.8}100%{transform:scale(3.2);opacity:0}}
+.lb{position:absolute;font-size:10.5px;font-weight:600;color:#4A5160;white-space:nowrap;pointer-events:none;z-index:2;text-shadow:0 0 3px #FBF8F2,0 0 3px #FBF8F2,0 0 4px #FBF8F2}
+.lb.on{color:var(--ink);font-size:11.5px}
+.lb.mar{font-style:italic;font-weight:500;color:#5D88A6;font-size:10px;letter-spacing:.06em}
+.mdica{font-size:12px;color:var(--mute);text-align:center;margin-top:8px}
+.lugar{padding:18px;display:grid;gap:12px;margin-top:14px;animation:surge .4s ease-out both}
+.band{width:48px;height:32px;border-radius:5px;overflow:hidden;flex:none;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;background:var(--bg)}
+.hist{min-height:58px;border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:8px 0}
+.hist b{display:block;font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--ouroT);text-transform:uppercase}
+.hist span.tt{font-size:15px;font-weight:500;color:var(--ink)}
+.hist span.rf{font-size:12px;color:var(--mute)}
+</style>
+<div class="topo"><div><p class="kick">Mapa</p><h1>Onde a história aconteceu</h1><p style="font-size:14px;color:var(--mute);margin-top:8px;line-height:1.5">Toque num lugar para conhecer o que Deus fez ali.</p></div></div>
+<div class="mseg" id="mseg"><button data-m="regiao" aria-pressed="true">Mundo bíblico</button><button data-m="terra" aria-pressed="false">Terra Santa</button></div>
+<div class="mapa" id="mapa"><p style="padding:40px;text-align:center;color:var(--mute)">Carregando o mapa…</p></div>
+<p class="mdica" id="mdica"></p>
+<div class="card lugar" id="lugar" style="display:none"></div>
+</section>
+
+<section class="view" id="v-jornadas" aria-label="Jornadas">
+<style>
+.jor{width:100%;text-align:left;padding:20px;display:grid;gap:8px;margin-bottom:12px}
+.bar{height:4px;border-radius:2px;background:#EFEAE1;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--agua);border-radius:2px}
+.dia{display:flex;align-items:center;gap:12px;min-height:72px;border-top:1px solid var(--line);width:100%;text-align:left;padding:8px 0}
+.dia.prox{background:linear-gradient(90deg,#EAF2F700,#EAF2F7 30%,#EAF2F700);}
+.ck{width:30px;height:30px;border-radius:15px}
+.lerB{height:38px;padding:0 16px;border-radius:19px;background:var(--agua);color:#fff;font-size:13px;font-weight:600;flex:none}
+.jj{padding:22px;display:grid;gap:12px}
+.vv{font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.45;color:var(--soft);font-size-adjust:.43}
+.vv b{display:block;font:600 11px Inter,sans-serif;letter-spacing:.12em;color:var(--ouroT);margin-top:6px;font-style:normal;font-size-adjust:none}
+.jtipos{display:flex;flex-wrap:wrap;gap:8px}
+.jtipos button{height:40px;padding:0 15px;border-radius:20px;border:1px solid var(--line);background:var(--bg);font-size:14px;color:var(--soft)}
+.jtipos button[aria-pressed=true]{background:#F6EEDD;border-color:#D9BC7E;color:var(--ink);font-weight:500}
+.aviso{font-size:12px;line-height:1.5;color:var(--mute);background:#F7F4EE;border-radius:12px;padding:10px 12px}
+.anelJ{position:relative;width:190px;height:190px;justify-self:center}
+.anelJ svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.anelJ div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:2px}
+.ck{width:26px;height:26px;border-radius:13px;border:1.5px solid #D6CFC2;flex:none;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.dia[aria-pressed=true] .ck{background:var(--agua);border-color:var(--agua)}
+</style>
+<div class="topo"><div><p class="kick">Jornadas</p><h1>Caminhe por dias</h1><p style="font-size:14px;color:var(--mute);margin-top:8px;line-height:1.5">Planos curtos de leitura: um texto por dia. Toque em <b style="color:var(--agua)">Ler</b>, leia com calma e marque o dia como feito.</p></div></div>
+<div id="jejum"></div>
+<h2 class="serif" id="jorTit" style="font-size:27px;margin:30px 0 12px">Planos de leitura</h2>
+<div id="plano"></div>
+<div id="jorLista"></div>
+<div id="jorDet"></div>
+</section>
+
+<section class="view" id="v-eu" aria-label="Eu">
+<style>
+textarea{width:100%;min-height:120px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px/1.5 Inter,sans-serif;padding:14px;resize:vertical}
+select{height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;padding:0 12px}
+.ent{padding:16px;display:grid;gap:6px;margin-top:10px}
+</style>
+<div class="topo"><div><p class="kick">Eu</p><h1>Sua caminhada</h1></div></div>
+<div id="conta"></div>
+<div class="card" id="backup" style="padding:18px;display:grid;gap:10px;margin-bottom:8px">
+<div style="display:flex;align-items:center;gap:12px"><span style="width:42px;height:42px;border-radius:14px;background:#F6EEDD;display:flex;align-items:center;justify-content:center;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B8913F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span style="flex:1;display:grid;gap:2px"><span style="font-weight:600">Cópia de segurança</span><span style="font-size:13px;color:var(--mute);line-height:1.4" id="bkInfo">Guarde sua caminhada num arquivo para não perder nada se trocar ou formatar o celular.</span></span></div>
+<div style="display:flex;gap:8px"><button class="btn prim" id="bkSalva" style="flex:1;height:46px">Salvar cópia</button><button class="btn leve" id="bkRestaura" style="flex:1;height:46px">Restaurar</button></div>
+<input type="file" id="bkArq" accept=".json,application/json" hidden>
+</div>
+<div id="euStats"></div>
+<div class="sec">
+<h2 class="serif" style="font-size:27px">Meus pedidos de oração</h2>
+<p style="font-size:14px;color:var(--mute);margin-top:-4px">Anote, ore todos os dias e marque quando Deus responder.</p>
+<div class="card" style="padding:14px;display:grid;gap:10px"><label for="pedTxt" class="sr" style="font-size:13px;font-weight:600">Novo pedido</label><textarea id="pedTxt" style="min-height:70px" placeholder="Pelo que você quer orar?"></textarea><button class="btn prim" id="pedAdd" style="justify-self:start">Adicionar pedido</button></div>
+<div id="pedidos"></div>
+</div>
+<div class="sec">
+<h2 class="serif" style="font-size:27px">Diário</h2>
+<label for="diario" style="font-size:14px;color:var(--mute)">O que Deus falou com você hoje?</label>
+<textarea id="diario" placeholder="Escreva aqui…"></textarea>
+<button class="btn prim" id="salvarDiario" style="justify-self:start">Guardar no diário</button>
+<div id="entradas"></div>
+</div>
+<div class="sec">
+<h2 class="serif" style="font-size:27px">Palavra diária</h2>
+<label for="hora" style="font-size:14px;color:var(--mute)">Horário em que a palavra chega no seu celular</label>
+<select id="hora"><option>05:30</option><option>06:00</option><option selected>06:30</option><option>07:00</option><option>08:00</option><option>12:00</option><option>21:00</option></select>
+<p style="font-size:13px;color:var(--mute)">A notificação diária funciona na versão instalada pela loja de aplicativos.</p>
+</div>
+<div class="sec">
+<h2 class="serif" style="font-size:27px">Versões bíblicas citadas</h2>
+<div class="card" style="padding:18px;display:grid;gap:10px;font-size:13px;line-height:1.5;color:var(--mute)">
+<p><b style="color:var(--ink)">ARA</b> · Almeida Revista e Atualizada, 2ª edição © Sociedade Bíblica do Brasil, 1993.</p>
+<p><b style="color:var(--ink)">ARC</b> · Almeida Revista e Corrigida © Sociedade Bíblica do Brasil, 2009.</p>
+<p><b style="color:var(--ink)">NAA</b> · Nova Almeida Atualizada © Sociedade Bíblica do Brasil, 2017.</p>
+<p><b style="color:var(--ink)">NVI</b> · Nova Versão Internacional © Biblica, Inc.</p>
+<p><b style="color:var(--ink)">BL</b> · Bíblia Livre © Diego Santos, Mario Sérgio e Marco Teles, 2018. Licença Creative Commons Atribuição 3.0 Brasil. É a versão da leitura completa da Bíblia dentro do app.</p>
+<p>Todos os direitos reservados às respectivas editoras. Os versículos aparecem neste aplicativo como citações, sempre com livro, capítulo, versículo e versão indicados.</p>
+</div>
+</div>
+</section>
+
+<style>
+nav.abas{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;height:84px;background:#FFFFFFE6;border-top:1px solid var(--line);padding:8px 8px 20px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));z-index:20;backdrop-filter:blur(14px)}
+nav.abas button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:10.5px;font-weight:500;color:#8A8F99}
+nav.abas button[aria-current=page]{color:var(--agua)}
+nav.abas svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<nav class="abas" aria-label="Navegação principal" id="abas"></nav>
+</div>
+
+<style>
+.full{position:fixed;inset:0;z-index:30;display:none;max-width:480px;margin:0 auto}
+.full.on{display:block}
+#stories{overflow:hidden;color:var(--ink)}
+.barras{position:absolute;top:14px;left:14px;right:14px;display:flex;gap:5px;z-index:4}
+.barras span{flex:1;height:3px;border-radius:2px;background:#1E24301F;overflow:hidden}
+.barras span i{display:block;height:100%;width:0;background:var(--ink)}
+.barras span.feito i{width:100%}
+.barras span.ag i{animation:enche 9s linear forwards}
+@keyframes enche{to{width:100%}}
+.sthead{position:absolute;top:28px;left:16px;right:8px;display:flex;align-items:center;gap:10px;z-index:4}
+.zona{position:absolute;top:90px;bottom:130px;z-index:2}
+.slide{position:absolute;left:30px;right:30px;top:23%;display:grid;gap:20px;animation:surge .6s ease-out both;z-index:3;pointer-events:none}
+.slide .g{font-family:var(--serif);font-weight:500;font-size:35px;line-height:1.18}
+.slide .p{font-size:16px;line-height:1.65;color:var(--soft)}
+.vers{display:flex;gap:8px;flex-wrap:wrap;pointer-events:auto}
+.vers button{height:34px;padding:0 14px;border-radius:17px;border:1px solid #1E243026;background:#FFFFFF99;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--soft)}
+.vers button[aria-pressed=true]{background:var(--agua);border-color:var(--agua);color:#fff}
+.stbase{position:absolute;left:16px;right:16px;bottom:34px;display:flex;align-items:center;gap:10px;z-index:4}
+.redondo{width:46px;height:46px;border-radius:23px;display:flex;align-items:center;justify-content:center}
+#share{background:#1E243059;z-index:40;backdrop-filter:blur(3px)}
+.folha{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:30px 30px 0 0;padding:14px 20px 30px;display:grid;justify-items:center;gap:16px;max-height:92dvh;overflow:auto;animation:sobeF .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes sobeF{from{transform:translateY(100%)}to{transform:none}}
+.puxa{width:40px;height:4px;border-radius:2px;background:#E3DDD2}
+#shareImg{width:150px;border-radius:16px;border:1px solid var(--line);display:block;box-shadow:var(--sombra)}
+.op{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%}
+.op a,.op button{height:86px;border-radius:20px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-decoration:none;text-align:center;padding:0 6px}
+#livro{background:var(--bg);overflow:auto}
+#leitor{background:var(--bg);overflow:auto;z-index:36}
+.ltop{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:4px;padding:10px 8px;background:#FBFAF7EB;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.ltit{flex:1;text-align:center;font-family:var(--serif);font-weight:600;font-size:22px;line-height:1.1}
+.ltit small{display:block;font-family:Inter,sans-serif;font-size:11px;font-weight:500;letter-spacing:.08em;color:var(--mute);text-transform:uppercase;margin-top:2px}
+.ltxt{padding:6px 26px 34px;font-family:Literata,Georgia,serif;font-optical-sizing:auto;font-size:var(--fs,19px);line-height:1.85;color:#262B35;hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty}
+.lcab{display:grid;justify-items:center;gap:2px;padding:34px 0 22px}
+.lcab .kick{color:var(--mute);letter-spacing:.24em}
+.lcab .num{font-family:var(--serif);font-weight:500;font-size:92px;line-height:1;color:var(--ouro);font-variant-numeric:lining-nums}
+.lcab .orn{display:flex;align-items:center;gap:10px;margin-top:6px}
+.lcab .orn i{width:44px;height:1px;background:linear-gradient(90deg,#B8913F00,#B8913F)}
+.lcab .orn i+svg+i{background:linear-gradient(90deg,#B8913F,#B8913F00)}
+.vs{cursor:pointer;border-radius:3px;transition:background .25s}
+.vs sup{font-family:Inter,sans-serif;font-size:.54em;font-weight:600;color:var(--ouro);margin:0 4px 0 3px;position:relative;top:-.15em;vertical-align:super;line-height:0;font-variant-numeric:lining-nums tabular-nums}
+.vs:first-of-type sup{margin-left:0}
+.vs em{color:#5A6070}
+.vs.on{background:linear-gradient(transparent 56%,#F2E2B8 56%,#F2E2B8 92%,transparent 92%)}
+.lpe{display:flex;gap:10px;padding:0 20px 24px}
+#leitor.sepia{background:#F5EDDC}#leitor.sepia .ltop{background:#F5EDDCEB;border-color:#E6D9BF}#leitor.sepia .ltxt{color:#3A3126}
+#leitor.noite{background:#24211D}#leitor.noite .ltop{background:#24211DEB;border-color:#3A352D}#leitor.noite .ltxt,#leitor.noite .ltit{color:#E9E1D3}#leitor.noite .redondo svg{stroke:#E9E1D3}#leitor.noite #lFonte{color:#E9E1D3}#leitor.noite .vs em{color:#B9AE9C}#leitor.noite .vs.on,#leitor.noite .vs.grf{background:linear-gradient(transparent 56%,#5B4A2B 56%,#5B4A2B 92%,transparent 92%)}#leitor.noite .btn.leve{background:#332F29;border-color:#3F3A32;color:#E9E1D3}#leitor.noite>p{color:#9C9384!important}
+.vs.grf{background:linear-gradient(transparent 56%,#F6E3B4 56%,#F6E3B4 92%,transparent 92%)}
+.ltxt p.bp{margin:0 0 1.05em;text-indent:1.2em}.ltxt p.bp.ni{text-indent:0}
+.ltxt h3{font-family:Inter,sans-serif;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ouroT);margin:1.8em 0 .8em}
+.ltxt blockquote{margin:0 0 .4em;font-style:italic;padding:14px 18px;border-left:3px solid var(--ouro);background:#FBF5E8;border-radius:0 14px 14px 0}
+#leitor.noite .ltxt blockquote{background:#2F2A23}
+.ltxt .bref{font:600 11px Inter,sans-serif;letter-spacing:.12em;color:var(--agua);margin:0 0 1.4em 21px}
+.capl{display:grid;gap:0}.capl button{display:flex;align-items:center;gap:12px;min-height:54px;border-top:1px solid var(--line);text-align:left;width:100%}
+.capl button .cn2{width:34px;font-size:12px;color:var(--mute);font-weight:600;flex:none}
+.lpe button{flex:1}
+.caps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.caps button{height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:15px;font-weight:500;color:var(--soft)}
+.caps button.lido{background:var(--aguaT);border-color:#CFE0EB;color:var(--agua)}
+.vbar{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:38;display:none;gap:4px;padding:6px;border-radius:28px;background:var(--ink);box-shadow:0 10px 30px #1E243040}
+.vbar.on{display:flex}
+.vbar button{height:42px;padding:0 16px;border-radius:21px;color:#fff;font-size:14px;font-weight:500}
+.cont{display:flex;align-items:center;gap:14px;padding:16px;width:100%;text-align:left;margin-bottom:16px}
+.fx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fx div{padding:12px 14px;display:grid;gap:2px}
+.fx span:first-child{font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--mute)}
+</style>
+
+<div class="full" id="stories" role="dialog" aria-label="Palavra do dia">
+<div id="stCeu" style="position:absolute;inset:0"></div>
+<div class="barras" id="barras"></div>
+<div class="sthead">
+<svg width="16" height="19" viewBox="0 0 100 116" aria-hidden="true"><path d="M18 13 L33 13 L58.6 75.9 L85 13 L89 13 L53 94 L51 94 Z" fill="#B8913F"/><path d="M52 100 C52 100 46.5 106.4 46.5 109.4 A5.5 5.5 0 0 0 57.5 109.4 C57.5 106.4 52 100 52 100 Z" fill="#2E6A8E"/></svg>
+<p style="flex:1;font-size:13px;font-weight:500;color:var(--soft)" id="stData"></p>
+<button class="redondo" id="fecharSt" aria-label="Fechar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E2430" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<button class="zona" id="stVolta" style="left:0;width:34%" aria-label="Anterior"></button>
+<button class="zona" id="stVai" style="right:0;width:66%" aria-label="Próximo"></button>
+<div id="slide"></div>
+<div class="stbase">
+<button class="btn leve" id="ouvir"><svg width="13" height="13" viewBox="0 0 24 24" fill="#1E2430" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>Ouvir</button>
+<span style="flex:1"></span>
+<button class="btn prim" id="abrirShare"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/></svg>Compartilhar</button>
+</div>
+</div>
+
+<div class="full" id="share" role="dialog" aria-label="Compartilhar">
+<button id="shareFundo" aria-label="Fechar" style="position:absolute;inset:0"></button>
+<div class="folha">
+<span class="puxa"></span>
+<p style="font-weight:600">Compartilhar a palavra de hoje</p>
+<img id="shareImg" alt="Story com o versículo do dia">
+<p style="font-size:13px;color:var(--mute);text-align:center;max-width:300px">Toque e segure a imagem para salvar no celular. Depois é só postar no story do Instagram ou no status do WhatsApp.</p>
+<div class="op">
+<a id="waLink" href="#" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2E6A8E" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"/></svg>Enviar no WhatsApp</a>
+<a href="https://www.instagram.com/" target="_blank" rel="noopener"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2E6A8E" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>Abrir o Instagram</a>
+<button id="shNativo" style="display:none"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2E6A8E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v7h14v-7"/></svg>Postar no story</button><button id="copiar"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2E6A8E" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg>Copiar texto</button>
+</div>
+</div>
+</div>
+
+<div class="full" id="livro" role="dialog" aria-label="Ficha do livro"><div id="livroIn" style="padding:22px 20px 40px;display:grid;gap:18px"></div></div>
+
+<div class="full" id="leitor" role="dialog" aria-label="Leitura da Bíblia">
+<div class="ltop">
+<button class="redondo" id="lFecha" aria-label="Fechar leitura"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E2430" stroke-width="1.7" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<button class="redondo" id="lAnt" aria-label="Capítulo anterior"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E2430" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+<p class="ltit" id="lTit"></p>
+<button class="redondo" id="lProx" aria-label="Próximo capítulo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E2430" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+<button class="redondo" id="lFonte" aria-label="Letra e fundo da leitura" style="font-family:var(--serif);font-size:20px;font-weight:600">Aa</button>
+</div>
+<div class="ltxt" id="lTxt"></div>
+<div class="lpe" id="lPe"></div>
+<div id="lCompra"></div>
+<p id="lCred" style="padding:0 24px 48px;font-size:12px;line-height:1.5;color:var(--mute);text-align:center">Bíblia Livre © Diego Santos, Mario Sérgio e Marco Teles, 2018 · Licença Creative Commons Atribuição 3.0 Brasil.<br>Toque num versículo para marcar, copiar ou compartilhar.</p>
+</div>
+<div class="vbar" id="vbar"><button id="vbGrifa">Grifar</button><button id="vbCopia">Copiar</button><button id="vbShare">Compartilhar</button><button id="vbLimpa" aria-label="Desmarcar">✕</button></div>
+
+<div class="full" id="hist" role="dialog" aria-label="História" style="background:var(--bg);overflow:auto;z-index:33"><div id="histIn"></div></div>
+<div class="full" id="milg" role="dialog" aria-label="Milagres de Jesus" style="background:var(--bg);overflow:auto;z-index:32"><div id="milgIn"></div></div>
+<div class="full" id="guia" role="dialog" aria-label="Primeira vez com a Bíblia" style="background:var(--bg);overflow:auto;z-index:32"><div id="guiaIn"></div></div>
+<div class="full" id="busca" role="dialog" aria-label="Buscar na Bíblia" style="background:var(--bg);overflow:auto;z-index:32"><div id="buscaIn"></div></div>
+<div class="full" id="grifos" role="dialog" aria-label="Versículos grifados" style="background:var(--bg);overflow:auto;z-index:32"><div id="grifosIn"></div></div>
+<div class="full" id="boas" role="dialog" aria-label="Boas-vindas" style="background:radial-gradient(120% 70% at 50% 20%,#FFFFFF,#F7F4EE 60%,#EEF3F7);overflow:auto;z-index:45"><div id="boasIn"></div></div>
+<div id="aaSheet" class="full" style="background:#1E243059;z-index:40"><button id="aaFundo" aria-label="Fechar" style="position:absolute;inset:0"></button><div class="folha" style="justify-items:stretch;gap:18px"><span class="puxa" style="justify-self:center"></span><p style="font-weight:600;text-align:center">Leitura</p><div><p style="font-size:13px;color:var(--mute);margin-bottom:8px">Tamanho da letra</p><div class="mseg" id="aaTam" style="grid-template-columns:repeat(3,1fr);margin:0"><button data-fs="17" style="font-size:13px">A</button><button data-fs="19" style="font-size:16px">A</button><button data-fs="22" style="font-size:20px">A</button></div></div><div><p style="font-size:13px;color:var(--mute);margin-bottom:8px">Fundo</p><div class="mseg" id="aaTema" style="grid-template-columns:repeat(3,1fr);margin:0"><button data-tm="">Claro</button><button data-tm="sepia">Sépia</button><button data-tm="noite">Noite</button></div></div></div></div>
+<div class="full" id="obra" role="dialog" aria-label="Livro" style="background:var(--bg);overflow:auto"><div id="obraIn"></div></div>
+<div class="toast" id="toast" role="status"></div>
+<canvas id="cv" width="1080" height="1920" style="display:none"></canvas>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const ls={get(k,d){try{const v=localStorage.getItem('vinde_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('vinde_'+k,JSON.stringify(v))}catch(e){}try{window.__vs&&window.__vs(k)}catch(e){}}};
+const track=(t,x)=>{try{window.__track&&window.__track(t,x)}catch(e){}};const gancho=(n,...a)=>{try{window[n]&&window[n](...a)}catch(e){}};
+const V='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#2E6A8E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+
+const DIAS=[
+{ref:'João 4:14',v:{ARA:'Aquele, porém, que beber da água que eu lhe der nunca mais terá sede; pelo contrário, a água que eu lhe der será nele uma fonte a jorrar para a vida eterna.'},g:'Ele chegou ao poço antes de você.',p:'A samaritana foi buscar água ao meio-dia, na hora em que ninguém ia. Encontrou Jesus esperando. Ele sabia toda a história dela e, mesmo assim, ofereceu água viva.',o:'Jesus, eu tenho sede de Ti. Enche o vazio que nada neste mundo conseguiu encher. Amém.',d:'Pense numa sede que você tem tentado matar em outros poços. Entregue isso a Jesus hoje, em uma frase sincera.'},
+{ref:'Mateus 11:28',v:{ARA:'Vinde a mim, todos os que estais cansados e sobrecarregados, e eu vos aliviarei.',ARC:'Vinde a mim, todos os que estais cansados e oprimidos, e eu vos aliviarei.',NVI:'Venham a mim, todos os que estão cansados e sobrecarregados, e eu lhes darei descanso.',NAA:'Venham a mim, todos vocês que estão cansados e sobrecarregados, e eu os aliviarei.'},g:'Ele chamou os cansados, não os prontos.',p:'Você não precisa chegar arrumado. O convite de Jesus não exige que você resolva tudo antes. Hoje, leve a Ele exatamente o peso que está carregando.',o:'Senhor, eu venho como estou. Recebe o meu cansaço, aquieta o meu coração e me ensina a descansar em Ti. Em nome de Jesus, amém.',d:'Antes de dormir, anote numa frase o que mais está pesando em você e entregue isso a Deus em oração.'},
+{ref:'João 14:1',v:{ARA:'Não se turbe o vosso coração; credes em Deus, crede também em mim.'},g:'A fé começa onde o medo quer morar.',p:'Jesus disse essas palavras na noite mais difícil, horas antes da cruz. Ele não negou o que vinha pela frente. Ele apontou para quem estaria com eles.',o:'Jesus, guarda o meu coração. Onde há medo, coloca confiança. Onde há pressa, coloca paz. Amém.',d:'Escolha um medo que você tem carregado e diga em voz alta: eu creio em Deus, e creio em Jesus.'},
+{ref:'Isaías 41:10',v:{ARA:'Não temas, porque eu sou contigo; não te assombres, porque eu sou o teu Deus; eu te fortaleço, e te ajudo, e te sustento com a minha destra fiel.'},g:'Você não vai atravessar sozinho.',p:'Deus não promete que o vale não existe. Ele promete presença, força e sustento. A mão que segura você é fiel.',o:'Pai, obrigado porque o Senhor está comigo hoje. Fortalece as minhas mãos e sustenta os meus passos. Amém.',d:'Mande uma mensagem para alguém que está passando por um vale e lembre essa pessoa de que ela não está sozinha.'},
+{ref:'Salmos 23:1',v:{ARA:'O Senhor é o meu pastor; nada me faltará.'},g:'Quem tem Pastor não anda perdido.',p:'Ovelha não planeja o caminho, ela segue a voz. Hoje, troque a ansiedade de controlar tudo pela paz de ser guiado.',o:'Senhor, meu Pastor, conduz os meus passos hoje. Eu confio na Tua voz. Amém.',d:'Leia o Salmo 23 inteiro, devagar, e sublinhe a frase que mais falou com você.'},
+{ref:'Lamentações 3:22-23',v:{ARA:'As misericórdias do Senhor são a causa de não sermos consumidos, porque as suas misericórdias não têm fim; renovam-se cada manhã. Grande é a tua fidelidade.'},g:'Hoje tem misericórdia nova.',p:'O erro de ontem não define a manhã de hoje. A fidelidade de Deus amanheceu antes de você acordar.',o:'Deus fiel, obrigado pela misericórdia desta manhã. Me ajuda a recomeçar com o Senhor. Amém.',d:'Perdoe hoje alguém que errou com você, mesmo que seja só no seu coração, diante de Deus.'},
+{ref:'Filipenses 4:13',v:{ARA:'Tudo posso naquele que me fortalece.'},g:'A força não vem de você.',p:'Paulo escreveu isso preso, depois de aprender a viver na fartura e na falta. O segredo não era a circunstância, era Cristo.',o:'Cristo, seja a minha força hoje, na fartura e na falta. Amém.',d:'Faça hoje aquela tarefa que você vem adiando, pedindo forças a Deus antes de começar.'},
+{ref:'Romanos 8:28',v:{ARA:'Sabemos que todas as coisas cooperam para o bem daqueles que amam a Deus, daqueles que são chamados segundo o seu propósito.'},g:'Nada está fora das mãos d’Ele.',p:'Nem tudo é bom, mas Deus é capaz de trabalhar em tudo para o bem de quem O ama. A história ainda não terminou.',o:'Senhor, eu entrego o que não entendo. Trabalha em cada detalhe da minha vida. Amém.',d:'Lembre de uma fase difícil que Deus transformou em bem e agradeça por ela.'}
+];
+const BLV=['Porém aquele que beber da água que eu lhe der, nunca mais terá sede, mas a água que eu lhe der se tornará nele uma fonte de água, jorrando para a vida eterna.','Vinde a mim todos vós que estais cansados e sobrecarregados, e eu vos farei descansar.','Não se perturbe o vosso coração; crede em Deus, crede também em mim.','Não temas, porque eu estou contigo; não te assombres, porque eu sou teu Deus. Eu te fortaleço, te ajudo, e te sustento com a minha mão direita de justiça.','O SENHOR é meu pastor, nada me faltará.','É pelas leais bondades do SENHOR que não somos consumidos, porque suas misericórdias não têm fim. Elas se renovam a cada manhã; grande é tua fidelidade.','Posso todas as coisas em Cristo que me fortalece.','E sabemos que todas as coisas juntamente contribuem para o bem daqueles que amam a Deus, dos que são chamados segundo o seu propósito.'];
+DIAS.forEach((d,i)=>d.v.BL=BLV[i]);
+const hoje=new Date();
+const nDia=Math.floor(new Date(hoje.getFullYear(),hoje.getMonth(),hoje.getDate()).getTime()/864e5);
+let D=DIAS[((nDia%DIAS.length)+DIAS.length)%DIAS.length];
+let versao='ARA';
+const h=hoje.getHours();
+const momento=h<5||h>=18?'noite':h<12?'manha':'tarde';
+const CEUS={manha:['#FFFFFF','#F7F1E8','#E3EDF5'],tarde:['#FFFDF9','#F8EDE0','#EFE2D3'],noite:['#F6F7FB','#E8EBF4','#DCE3EF']};
+const ceuCss=()=>{const c=CEUS[momento];return `linear-gradient(170deg,${c[0]} 0%,${c[1]} 50%,${c[2]} 100%)`};
+function pintaCeu(el,n,a){el.style.background=ceuCss();let s='';for(let i=0;i<n;i++)s+=`<span class="po" style="left:${5+(i*53)%90}%;animation-duration:${8+i%5}s;animation-delay:${i*.6}s"></span>`;for(let i=0;i<a;i++){const w=160+i*90;s+=`<span class="anel" style="width:${w}px;height:${w*.34}px;right:${-w*.25}px;bottom:${-w*.08}px;animation-delay:${i*1.6}s"></span>`}el.insertAdjacentHTML('afterbegin',`<span class="ceuBg" aria-hidden="true">${s}</span>`)}
+$('#hojeData').textContent=hoje.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});$('#stData').textContent='Hoje · '+hoje.toLocaleDateString('pt-BR',{day:'numeric',month:'long'});
+
+pintaCeu($('#heroCeu'),10,4);
+function heroTxt(){$('#heroVerso').textContent='“'+D.v[versao]+'”';$('#heroRef').textContent=D.ref.toUpperCase()+' · '+versao}
+heroTxt();
+
+const BOM='#C9952E',DIF='#2E6A8E';
+const SENT=[
+['Feliz','Este é o dia que o SENHOR fez; jubilemos e nos alegremos nele.','SALMOS 118:24 · BL','Alegria também é adoração. Agradeça em voz alta pelo que está bom hoje e espalhe essa alegria com alguém.',BOM],
+['Em paz','A paz eu vos deixo, minha paz eu vos dou; não dou como o mundo dá.','JOÃO 14:27 · BL','Essa paz não depende do que está acontecendo lá fora. Guarde este momento e lembre dele quando o dia apertar.',BOM],
+['Grato','Bendize, ó minha alma, ao Senhor, e não te esqueças de nem um só de seus benefícios.','SALMOS 103:2 · ARA','Gratidão é memória. Escreva três coisas que Deus fez por você esta semana e agradeça por cada uma.',BOM],
+['Esperançoso','Porque eu sei os pensamentos que penso quanto a vós, diz o SENHOR, pensamentos de paz, e não de calamidade, para vos dar um futuro com esperança.','JEREMIAS 29:11 · BL','Quem escreveu o seu futuro conhece cada página. Siga com fé e sem pressa.',BOM],
+['Forte','A alegria do SENHOR é vossa força.','NEEMIAS 8:10 · BL','Use essa força para servir hoje. Ligue para alguém que está fraco e seja a mão de Deus na vida dele.',BOM],
+['Cansado','Vinde a mim, todos os que estais cansados e sobrecarregados, e eu vos aliviarei.','MATEUS 11:28 · ARA','Descanso não é parar tudo. É entregar o peso a quem pode carregá-lo. Pare cinco minutos e diga isso a Ele com as suas palavras.',DIF],
+['Ansioso','Não andeis ansiosos de coisa alguma; em tudo, porém, sejam conhecidas, diante de Deus, as vossas petições.','FILIPENSES 4:6 · ARA','A ansiedade tenta resolver amanhã com as forças de hoje. Transforme cada preocupação de agora em um pedido.',DIF],
+['Com medo','Não temas, porque eu sou contigo; não te assombres, porque eu sou o teu Deus.','ISAÍAS 41:10 · ARA','Deus não promete que o vale não existe. Ele promete que você não vai atravessá-lo sozinho.',DIF],
+['Triste','Perto está o Senhor dos que têm o coração quebrantado.','SALMOS 34:18 · ARA','Você não precisa fingir que está bem para se aproximar d’Ele. É no quebrantamento que Ele chega mais perto.',DIF],
+['Sozinho','E eis que eu estou convosco todos os dias, até o fim dos tempos.','MATEUS 28:20 · BL','Solidão não é ausência de Deus. Ele está aqui agora. Hoje, procure também alguém da sua igreja para conversar.',DIF],
+['Culpado','Se confessarmos nossos pecados, ele é fiel e justo para nos perdoar os pecados e nos purificar de toda injustiça.','1 JOÃO 1:9 · BL','Culpa leva a se esconder; Jesus chama para perto. Confesse a Ele agora, pelo nome, e receba o perdão.',DIF],
+['Sem direção','Reconhece-o em todos os teus caminhos, e ele endireitará as tuas veredas.','PROVÉRBIOS 3:6 · ARA','Antes de perguntar para onde ir, pergunte com quem você está indo. A direção vem de quem caminha ao lado.',DIF]];
+let sel=-1;
+function sent(){const b=(i,x)=>`<button data-i="${i}" aria-pressed="${i===sel}" style="--c:${x[4]}">${x[0]}</button>`;$('#sent').innerHTML='<p class="sgrp">Dias bons</p>'+SENT.map((x,i)=>x[4]===BOM?b(i,x):'').join('')+'<p class="sgrp">Dias difíceis</p>'+SENT.map((x,i)=>x[4]===DIF?b(i,x):'').join('');const r=$('#resp');if(sel<0){r.style.display='none';return}r.style.display='';const x=SENT[sel];r.innerHTML=`<p class="t">“${x[1]}”</p><p class="r" style="color:${x[4]===BOM?'var(--ouroT)':'var(--agua)'}">${x[2]}</p><p class="p">${x[3]}</p>${REC_SENT[x[0]]?recCard(REC_SENT[x[0]],'Leitura para este momento'):''}`;r.style.animation='none';r.offsetHeight;r.style.animation='surge .5s ease-out both'}
+$('#sent').addEventListener('click',e=>{const b=e.target.closest('button');if(b){sel=+b.dataset.i;sent()}});sent();
+
+const lidos=ls.get('lidos',[]);
+const MARCOS=[[7,'Uma semana de luz'],[21,'Hábito firmado'],[40,'Quarenta dias'],[100,'Cem dias com a Palavra'],[365,'Um ano com a Palavra']];
+function seq(){let n=0,d=lidos.includes(nDia)?nDia:nDia-1;while(lidos.includes(d)){n++;d--}return n}
+function melhor(){const a=[...new Set(lidos)].sort((x,y)=>x-y);let b=0,c=0;a.forEach((v,i)=>{c=i&&v===a[i-1]+1?c+1:1;b=Math.max(b,c)});return b}
+let lampN=0;function lampSvg(sc,on){const u='L'+(++lampN);return `<span class="glow" style="opacity:${on?Math.min(1,.35+sc*.5):.12};transform:scale(${.6+sc*.6})"></span><svg viewBox="0 0 88 88" aria-hidden="true"><defs><linearGradient id="chG${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9A8"/><stop offset=".55" stop-color="#F2B74B"/><stop offset="1" stop-color="#D9822B"/></linearGradient><linearGradient id="barro${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C88A5C"/><stop offset="1" stop-color="#8E5634"/></linearGradient></defs>
+<g transform="translate(44 52) scale(${sc}) translate(-44 -52)" opacity="${on?1:.55}"><g class="fl"><path d="M44 14 C51 27 56 33 56 41 A12 12 0 0 1 32 41 C32 33 37 27 44 14 Z" fill="url(#chG${u})"/><path d="M44 28 C47 34 49 37 49 41 A5 5 0 0 1 39 41 C39 37 41 34 44 28 Z" fill="#FFF7DE"/></g></g>
+<path d="M44 52 V47" stroke="#3B2A1E" stroke-width="2" stroke-linecap="round"/>
+<path d="M8 60 C8 54 24 51 44 51 C58 51 70 53 79 49 C83 48 85 50 83 53 C80 57 74 59 70 60 C66 70 56 75 44 75 C26 75 8 70 8 60 Z" fill="url(#barro${u})"/><ellipse cx="38" cy="56" rx="12" ry="2.6" fill="#6E4127" opacity=".5"/><path d="M14 64 C22 70 34 72 44 72" stroke="#E2B48D" stroke-width="1.2" fill="none" opacity=".6" stroke-linecap="round"/></svg>`}
+function luz(){const n=seq(),hj=lidos.includes(nDia),tot=new Set(lidos).size;
+const sc=hj?.75+Math.min(n,30)/30*.45:n>0?.5:.3;
+const prox=MARCOS.find(m=>m[0]>n);
+const dias=Array.from({length:7},(_,k)=>{const d=nDia-6+k,dt=new Date(hoje.getTime()-(6-k)*864e5);return `<span><i class="${lidos.includes(d)?'on':''} ${d===nDia?'hj':''}">${lidos.includes(d)?'<svg width="12" height="14" viewBox="0 0 24 28"><path d="M12 2 C16 9 19 12 19 17 A7 7 0 0 1 5 17 C5 12 8 9 12 2Z" fill="#C9822B"/></svg>':''}</i>${'DSTQQSS'[dt.getDay()]}</span>`}).join('');
+$('#cand').innerHTML=`<div class="cTop"><span class="lampa">${lampSvg(sc,hj||n>0)}</span><span style="display:grid;gap:4px"><span class="kick">Sua candeia</span><span class="serif" style="font-size:25px;font-weight:600;line-height:1.1">${hj?(n===1?'1 dia de luz':n+' dias seguidos'):n>0?'Não deixe a luz apagar':'Acenda sua candeia'}</span><span style="font-size:14px;color:var(--mute);line-height:1.45">${hj?'Palavra de hoje lida. Volte amanhã para manter a chama acesa.':n>0?'Você está há '+n+(n===1?' dia':' dias')+' seguidos. Leia hoje para continuar.':'Leia a palavra de hoje e marque como lida. A chama cresce a cada dia.'}</span></span></div>
+<div class="semana">${dias}</div>
+${prox?`<div class="marco"><span>Próximo marco: <b style="color:var(--ink);font-weight:600">${prox[1]}</b> · faltam ${prox[0]-n} ${prox[0]-n===1?'dia':'dias'}</span><span class="bar"><i style="width:${n/prox[0]*100}%;background:var(--ouro)"></i></span></div>`:''}
+<button class="btn prim liBtn ${hj?'feito':''}" id="liBtn">${hj?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Palavra de hoje lida':'Li a Palavra de hoje'}</button>
+<p style="font-size:12px;color:var(--mute);text-align:center;margin-top:-6px">“Lâmpada para os meus pés é a tua palavra.” Salmos 119:105</p>`;
+if($('#euStats'))euStats()}
+function faiscas(el){const r=el.getBoundingClientRect();for(let k=0;k<22;k++){const f=document.createElement('span');f.className='faisca';const a=Math.random()*Math.PI*2,d=60+Math.random()*120;f.style.left=(r.left+r.width/2)+'px';f.style.top=(r.top+r.height/2)+'px';f.style.setProperty('--dx',Math.cos(a)*d+'px');f.style.setProperty('--dy',(Math.sin(a)*d-50)+'px');f.style.animationDelay=(Math.random()*.15)+'s';document.body.appendChild(f);setTimeout(()=>f.remove(),1500)}}
+function marcaLido(el){if(lidos.includes(nDia)){toast('A palavra de hoje já está marcada. Até amanhã!');return}lidos.push(nDia);ls.set('lidos',lidos);track('leu_palavra');gancho('__aposLer');try{navigator.vibrate&&navigator.vibrate([18,40,28])}catch(e){}if(el)faiscas(el);luz();const n=seq(),m=MARCOS.find(x=>x[0]===n);toast(m?'Marco alcançado: '+m[1]+'!':n>1?n+' dias seguidos. A chama está mais forte!':'Sua candeia está acesa. Até amanhã!')}
+$('#cand').addEventListener('click',e=>{const b=e.target.closest('#liBtn');if(b)marcaLido(b)});
+
+const SL=()=>[
+{k:'Versículo do dia',g:'“'+D.v[versao]+'”',p:D.ref.toUpperCase()+' · '+versao,vers:true},
+{k:'A palavra de hoje',g:D.g,p:D.p},
+{k:'Oração',g:'Fale com Ele agora.',p:D.o},
+{k:'Desafio de hoje',g:'Coloque em prática.',p:D.d},
+{k:'Indicação da semana',g:IND().leia+'.',p:IND().txt+' Do livro '+IND().t+', de '+IND().a+'.',fim:true}];
+let si=0,stT;
+pintaCeu($('#stCeu'),18,5);
+function slide(){const L=SL(),s=L[si];$('#barras').innerHTML=L.map((_,i)=>`<span class="${i<si?'feito':i===si?'ag':''}"><i></i></span>`).join('');
+const vs=s.vers&&Object.keys(D.v).length>1?`<div class="vers">${Object.keys(D.v).map(k=>`<button data-v="${k}" aria-pressed="${k===versao}">${k}</button>`).join('')}</div>`:'';
+const fim=s.fim?`<button class="btn prim liBtn ${lidos.includes(nDia)?'feito':''}" id="stLido" style="pointer-events:auto;margin-top:8px">${lidos.includes(nDia)?'Palavra de hoje lida':'Marcar como lida'}</button>`:'';
+$('#slide').innerHTML=`<div class="slide"><p class="kick">${s.k}</p><p class="g">${s.g}</p><p class="p">${s.p}</p>${vs}${fim}</div>`;
+clearTimeout(stT);if(si<L.length-1)stT=setTimeout(prox,9000)}
+function prox(){if(si<SL().length-1){si++;slide()}else fechaSt()}
+function fechaSt(){clearTimeout(stT);$('#stories').classList.remove('on');try{speechSynthesis.cancel()}catch(e){}}
+$('#abrirStories').onclick=()=>{si=0;$('#stories').classList.add('on');slide()};$('#fecharSt').onclick=fechaSt;
+$('#stVai').onclick=()=>{if(si===SL().length-1)return fechaSt();prox()};$('#stVolta').onclick=()=>{if(si>0){si--;slide()}};
+$('#slide').addEventListener('click',e=>{const lb=e.target.closest('#stLido');if(lb){marcaLido(lb);lb.classList.add('feito');lb.textContent='Palavra de hoje lida';return}const b=e.target.closest('[data-v]');if(b){versao=b.dataset.v;heroTxt();slide()}});
+$('#ouvir').onclick=()=>{try{const s=SL()[si];speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s.g.replace(/[“”]/g,'')+'. '+s.p);const vz=speechSynthesis.getVoices().filter(v=>/^pt(-|_)BR/i.test(v.lang));const bv=vz.find(v=>/natural|neural|online|premium|enhanced/i.test(v.name))||vz.find(v=>/google/i.test(v.name))||vz.find(v=>/luciana|francisca|thalita|felipe|antonio/i.test(v.name))||vz[0];if(bv)u.voice=bv;u.lang='pt-BR';u.rate=.92;speechSynthesis.speak(u)}catch(e){toast('O áudio narrado chega na versão da loja.')}};
+
+async function geraImg(){const c=$('#cv'),x=c.getContext('2d');try{await document.fonts.load('500 72px Literata')}catch(e){}
+const cs=CEUS[momento],gr=x.createLinearGradient(0,0,400,1920);gr.addColorStop(0,cs[0]);gr.addColorStop(.5,cs[1]);gr.addColorStop(1,cs[2]);x.fillStyle=gr;x.fillRect(0,0,1080,1920);
+x.strokeStyle='#9CC0DA';x.lineWidth=2;for(let i=0;i<4;i++){x.globalAlpha=.5-i*.1;x.beginPath();x.ellipse(860,1700,180+i*130,(180+i*130)*.34,0,0,7);x.stroke()}x.globalAlpha=1;
+x.fillStyle='#1E2430';x.font='500 76px Literata, Georgia, serif';x.textAlign='left';
+const pal=('“'+D.v[versao]+'”').split(' ');let lin=[],l='';pal.forEach(w=>{const tt=l?l+' '+w:w;if(x.measureText(tt).width>880){lin.push(l);l=w}else l=tt});lin.push(l);
+let y=900-lin.length*48;lin.forEach(s=>{x.fillText(s,100,y);y+=96});
+x.fillStyle='#2E6A8E';x.font='600 30px Inter, sans-serif';x.fillText(D.ref.toUpperCase()+' · '+versao,100,y+30);
+x.fillStyle='#6E7480';x.font='400 24px Inter, sans-serif';x.fillText(versao==='NVI'?'Nova Versão Internacional © Biblica, Inc.':versao==='BL'?'Bíblia Livre · CC BY 3.0 Brasil':'© Sociedade Bíblica do Brasil',100,y+78);
+x.save();x.translate(505,1640);x.scale(.7,.7);x.fillStyle='#B8913F';x.fill(new Path2D('M18 13 L33 13 L58.6 75.9 L85 13 L89 13 L53 94 L51 94 Z'));x.fillStyle='#2E6A8E';x.fill(new Path2D('M52 100 C52 100 46.5 106.4 46.5 109.4 A5.5 5.5 0 0 0 57.5 109.4 C57.5 106.4 52 100 52 100 Z'));x.restore();
+x.font='500 36px Literata, Georgia, serif';x.textAlign='center';x.fillStyle='#1E2430';x.fillText('Vinde a Mim',540,1830);
+$('#shareImg').src=c.toDataURL('image/png')}
+$('#abrirShare').onclick=()=>{clearTimeout(stT);geraImg();$('#waLink').href='https://wa.me/?text='+encodeURIComponent('“'+D.v[versao]+'” '+D.ref+' ('+versao+')\n\nPalavra de hoje no app Vinde a Mim');$('#share').classList.add('on')};
+$('#shareFundo').onclick=()=>{$('#share').classList.remove('on');if($('#stories').classList.contains('on'))stT=setTimeout(prox,9000)};
+$('#copiar').onclick=async()=>{try{await navigator.clipboard.writeText('“'+D.v[versao]+'” '+D.ref+' ('+versao+')');toast('Texto copiado.')}catch(e){toast('Não foi possível copiar aqui.')}};
+
+const DIV={at:[['Pentateuco','A criação, a aliança e a Lei','#9A7430',0,5],['Históricos','A história de Israel na terra','#9B5F3A',5,17],['Poéticos e Sabedoria','Oração, louvor e vida sábia','#5E7A3E',17,22],['Profetas Maiores','Juízo, esperança e o Messias','#3F5F8A',22,27],['Profetas Menores','Doze vozes chamando ao arrependimento','#6A4E92',27,39]],nt:[['Evangelhos','A vida, a cruz e a ressurreição de Jesus','#2E6A8E',39,43],['Histórico','A Igreja nasce e se espalha','#A35A2E',43,44],['Cartas de Paulo','Fé, graça e vida na Igreja','#3E7464',44,57],['Cartas Gerais','Perseverança, amor e verdade','#3F5F8A',57,65],['Profético','A vitória final do Cordeiro','#9C4545',65,66]]};
+const LV=[
+['Gênesis',50,'Moisés (tradição)','O começo de tudo: criação, queda e a promessa a Abraão.','egito'],['Êxodo',40,'Moisés (tradição)','Deus liberta o seu povo do Egito e faz aliança no Sinai.','egito'],['Levítico',27,'Moisés (tradição)','A santidade de Deus e o caminho para se aproximar d’Ele.'],['Números',36,'Moisés (tradição)','Quarenta anos de deserto entre a incredulidade e a fidelidade de Deus.'],['Deuteronômio',34,'Moisés (tradição)','Moisés relembra a Lei antes de o povo entrar na terra.'],
+['Josué',24,'Josué (tradição)','A conquista da terra prometida pela fé e pela obediência.','terra'],['Juízes',21,'Desconhecido','Ciclos de queda e livramento quando cada um fazia o que queria.','terra'],['Rute',4,'Desconhecido','Lealdade e redenção: uma estrangeira entra na linhagem de Davi.','terra'],['1 Samuel',31,'Desconhecido','Samuel, Saul e a escolha de Davi, o homem segundo o coração de Deus.','terra'],['2 Samuel',24,'Desconhecido','O reinado de Davi, suas vitórias, quedas e arrependimento.','terra'],['1 Reis',22,'Desconhecido','De Salomão e o templo à divisão do reino e Elias.','terra'],['2 Reis',25,'Desconhecido','Os reis de Israel e Judá até o exílio na Babilônia.','iraque'],['1 Crônicas',29,'Esdras (tradição)','A história de Davi contada a partir da adoração.'],['2 Crônicas',36,'Esdras (tradição)','Os reis de Judá, o templo e o chamado ao arrependimento.'],['Esdras',10,'Esdras','O povo volta do exílio e reconstrói o templo.','ira'],['Neemias',13,'Neemias','A reconstrução dos muros de Jerusalém com oração e trabalho.','ira'],['Ester',10,'Desconhecido','Deus age até quando parece em silêncio: uma rainha salva o seu povo.','ira'],
+['Jó',42,'Desconhecido','O sofrimento do justo e a grandeza de Deus.'],['Salmos',150,'Davi e outros','Orações e cânticos para todas as estações da alma.'],['Provérbios',31,'Salomão e outros','Sabedoria prática para a vida diária.'],['Eclesiastes',12,'Salomão (tradição)','Tudo é passageiro debaixo do sol; teme a Deus.'],['Cantares',8,'Salomão (tradição)','A beleza do amor entre o esposo e a esposa.'],
+['Isaías',66,'Isaías','Juízo e consolo, e o Servo sofredor que viria.'],['Jeremias',52,'Jeremias','O profeta das lágrimas e a promessa de uma nova aliança.'],['Lamentações',5,'Jeremias (tradição)','Lamento por Jerusalém e a esperança nas misericórdias de Deus.'],['Ezequiel',48,'Ezequiel','A glória de Deus no exílio e os ossos secos que voltam a viver.','iraque'],['Daniel',12,'Daniel','Fidelidade na Babilônia e o Deus que governa os reinos.','iraque'],
+['Oseias',14,'Oseias','O amor de Deus que não desiste do povo infiel.'],['Joel',3,'Joel','O dia do Senhor e a promessa do Espírito sobre toda carne.'],['Amós',9,'Amós','Justiça para os pobres e religião verdadeira.'],['Obadias',1,'Obadias','O orgulho de Edom e a soberania de Deus.'],['Jonas',4,'Jonas','A misericórdia de Deus alcança até Nínive.','iraque'],['Miqueias',7,'Miqueias','Praticar a justiça, amar a misericórdia e andar humildemente.'],['Naum',3,'Naum','O juízo sobre Nínive.','iraque'],['Habacuque',3,'Habacuque','Perguntas honestas e a fé que vive mesmo sem respostas.'],['Sofonias',3,'Sofonias','O dia do Senhor e o Deus que se alegra com o seu povo.'],['Ageu',2,'Ageu','Prioridades: reconstruir a casa de Deus.'],['Zacarias',14,'Zacarias','Visões de esperança e o Rei que vem humilde.'],['Malaquias',4,'Malaquias','A última voz antes de 400 anos de silêncio.'],
+['Mateus',28,'Mateus','Jesus, o Rei prometido a Israel.','terra'],['Marcos',16,'Marcos','Jesus, o Servo que age e se entrega.','terra'],['Lucas',24,'Lucas','Jesus, o Salvador que busca os perdidos.','terra'],['João',21,'João','Jesus, o Filho de Deus, para que creiamos e tenhamos vida.','terra'],
+['Atos',28,'Lucas','O Espírito Santo leva o evangelho de Jerusalém até Roma.','roma'],
+['Romanos',16,'Paulo','A justiça de Deus revelada pela fé em Cristo.','roma'],['1 Coríntios',16,'Paulo','Uma igreja dividida aprende o caminho do amor.','grecia'],['2 Coríntios',13,'Paulo','O poder de Deus se aperfeiçoa na fraqueza.','grecia'],['Gálatas',6,'Paulo','Liberdade em Cristo, não no esforço próprio.','turquia'],['Efésios',6,'Paulo','A identidade e a unidade da Igreja em Cristo.','turquia'],['Filipenses',4,'Paulo','Alegria em qualquer circunstância.','grecia'],['Colossenses',4,'Paulo','Cristo acima de tudo e suficiente para tudo.','turquia'],['1 Tessalonicenses',5,'Paulo','Esperança na volta de Jesus.','grecia'],['2 Tessalonicenses',3,'Paulo','Firmeza enquanto aguardamos o Senhor.','grecia'],['1 Timóteo',6,'Paulo','Orientações para liderar a igreja.'],['2 Timóteo',4,'Paulo','A última carta de Paulo: combati o bom combate.','roma'],['Tito',3,'Paulo','A sã doutrina gera boas obras.'],['Filemom',1,'Paulo','O perdão que transforma um escravo em irmão.'],
+['Hebreus',13,'Desconhecido','Jesus é superior a tudo; a fé que persevera.'],['Tiago',5,'Tiago','A fé verdadeira aparece nas obras.'],['1 Pedro',5,'Pedro','Esperança viva em meio ao sofrimento.','turquia'],['2 Pedro',3,'Pedro','Crescer na graça e esperar a promessa.'],['1 João',5,'João','Deus é amor; quem ama conhece a Deus.'],['2 João',1,'João','Andar na verdade e no amor.'],['3 João',1,'João','Hospitalidade e fidelidade.'],['Judas',1,'Judas','Batalhar pela fé entregue aos santos.'],
+['Apocalipse',22,'João','A vitória do Cordeiro e todas as coisas novas.','turquia']];
+let test='at',aberto=1;
+function divs(){$('#divs').innerHTML=DIV[test].map((d,i)=>`<div class="card div"><button data-d="${i}" aria-expanded="${i===aberto}"><span class="ico" style="background:${d[2]}1A"><i style="background:${d[2]}"></i></span><span style="flex:1"><span class="dn">${d[0]}</span><span class="ds">${d[1]}</span></span><span style="font-size:13px;color:var(--mute)">${d[4]-d[3]} ${d[4]-d[3]===1?'livro':'livros'}</span></button>${i===aberto?`<div class="chips">${LV.slice(d[3],d[4]).map((l,j)=>`<button data-l="${d[3]+j}">${l[0]}</button>`).join('')}</div>`:''}</div>`).join('')}
+$('#seg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;test=b.dataset.t;aberto=0;$('#seg').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));divs()});
+$('#divs').addEventListener('click',e=>{const l=e.target.closest('[data-l]');if(l)return livro(+l.dataset.l);const d=e.target.closest('[data-d]');if(d){aberto=aberto===+d.dataset.d?-1:+d.dataset.d;divs()}});divs();
+function divDe(i){for(const t of ['at','nt'])for(const d of DIV[t])if(i>=d[3]&&i<d[4])return d}
+function livro(i){const l=LV[i],d=divDe(i),pl=l[4]?lugarInfo(l[4]):null;
+$('#livroIn').innerHTML=`<div style="display:flex;align-items:center;justify-content:space-between"><button class="redondo" id="fechaLivro" aria-label="Voltar" style="margin-left:-12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E2430" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span style="height:30px;padding:0 12px;border-radius:15px;background:${d[2]}1A;color:${d[2]};font-size:12px;font-weight:600;display:flex;align-items:center">${d[0]} · ${i+1}º livro</span></div>
+<h1 class="serif" style="font-size:62px;line-height:.95;letter-spacing:-.01em">${l[0]}</h1>
+<p class="serif" style="font-style:italic;font-size:23px;line-height:1.3;color:var(--agua)">${l[3]}</p>
+<div class="fx"><div class="card"><span>AUTOR</span><span>${l[2]}</span></div><div class="card"><span>CAPÍTULOS</span><span>${l[1]}</span></div></div>
+${pl?`<button class="card" data-ir="${pl.id}" style="display:flex;align-items:center;gap:14px;padding:14px 16px;text-align:left;width:100%"><span class="band">${pl.f}</span><span style="flex:1;display:grid"><span style="font-weight:500">${pl.nome}</span><span style="font-size:12px;color:var(--mute)">${pl.hoje} · Ver no mapa</span></span>${V}</button>`:''}
+<button class="btn prim" data-ler="1" style="justify-self:start">Começar a ler ${l[0]}</button>
+<p class="kick" style="color:var(--mute)">Capítulos</p>
+<div class="caps">${Array.from({length:l[1]},(_,c)=>`<button data-cap="${c+1}" class="${capLidos[i+'.'+(c+1)]?'lido':''}" aria-label="Capítulo ${c+1}">${c+1}</button>`).join('')}</div>`;
+livroAtual=i;
+$('#livro').classList.add('on');$('#livro').scrollTop=0}
+$('#livroIn').addEventListener('click',e=>{const cp=e.target.closest('[data-cap],[data-ler]');if(cp){ler(livroAtual,+(cp.dataset.cap||cp.dataset.ler));return}if(e.target.closest('#fechaLivro'))$('#livro').classList.remove('on');else{const g=e.target.closest('[data-ir]');if(g){$('#livro').classList.remove('on');abreLugar(g.dataset.ir)}}});
+
+const flag=(c,n)=>`<img src="bandeiras/${c}.svg" alt="Bandeira ${n||''}" width="48" height="32" style="width:100%;height:100%;object-fit:cover;display:block">`;
+let EST=null,MAPAS={},LUG=[],JW=[],mapaAt='regiao',lugarSel='jerusalem';
+const ALIAS_L={grecia:'corinto',turquia:'efeso',iraque:'babilonia',ira:'susa',terra:'jerusalem'};
+const PAIS={iq:'do Iraque',ir:'do Irã',eg:'do Egito',sy:'da Síria',tr:'da Turquia',gr:'da Grécia',mt:'de Malta',it:'da Itália',et:'da Etiópia'};
+const TSFLAG=flag('il','de Israel')+'</span><span class="band">'+flag('ps','da Palestina');
+function lugarInfo(id){id=ALIAS_L[id]||id;const p=LUG.find(x=>x.id===id);if(!p)return null;return {id:p.id,nome:p.n,hoje:p.hoje,f:p.f?flag(p.f,PAIS[p.f]):TSFLAG}}
+const LBL={ur:'r',babilonia:'t',ninive:'r',susa:'r',egito:'b',sinai:'b',damasco:'r',tarso:'t',antioquia:'r',efeso:'t',filipos:'t',atenas:'l',corinto:'b',patmos:'b',malta:'b',roma:'r',etiopia:'r',
+carmelo:'l',nazare:'l',cana:'r',cafarnaum:'t',galileia:'r',cesareia:'r',sicar:'l',jordao:'r',jerico:'b',betania:'r',jerusalem:'l',emaus:'l',belem:'b',hebrom:'l'};
+function proj(M,lon,lat){const[x0,,x1,y1]=M.bb,k=Math.cos(M.lat0*Math.PI/180),sx=M.w/((x1-x0)*k);return[(lon-x0)*k*sx,(y1-lat)*sx]}
+function mapa(){const M=MAPAS[mapaAt],box=$('#mapa');if(!M||!EST)return;
+const larg=mapaAt==='regiao'?Math.max(box.clientWidth,780):box.clientWidth||390;
+const pts=LUG.filter(p=>p.mapa===mapaAt);
+let extra='';if(mapaAt==='regiao'){const[tx,ty]=proj(M,35.25,31.85);extra=`<button class="pt ts" data-p="__terra" aria-label="Terra Santa" style="left:${tx/M.w*100}%;top:${ty/M.h*100}%"><i></i></button><span class="lb on" style="left:${tx/M.w*100}%;top:${ty/M.h*100}%;transform:translate(-108%,-50%)">Terra Santa</span>`}
+const mares=mapaAt==='regiao'?[[18,36.5,'MAR MEDITERRÂNEO'],[38.2,20.5,'MAR VERMELHO'],[50.5,27.8,'GOLFO PÉRSICO']]:[[34.55,32.35,'MAR MEDITERRÂNEO'],[35.56,32.92,''],[35.53,31.45,'MAR MORTO']];
+box.innerHTML=`<div class="mcv" style="width:${larg}px"><svg viewBox="0 0 ${M.w} ${M.h}" aria-hidden="true"><rect width="${M.w}" height="${M.h}" fill="#E3EEF5"/><path d="${M.land}" fill="#FBF8F2" stroke="#D8CDB9" stroke-width=".7" stroke-linejoin="round"/><path d="${M.lakes}" fill="#CFE2EE" stroke="#B5D0E2" stroke-width=".6"/><path d="${M.rivers}" fill="none" stroke="#9CC0DA" stroke-width="${mapaAt==='terra'?1.6:1}" stroke-linecap="round"/></svg>
+${mares.filter(m=>m[2]).map(([lo,la,t])=>{const[x,y]=proj(M,lo,la);return `<span class="lb mar" style="left:${x/M.w*100}%;top:${y/M.h*100}%;transform:translate(-50%,-50%)">${t}</span>`}).join('')}
+${pts.map(p=>{const[x,y]=proj(M,p.lon,p.lat),a=LBL[p.id]||'b',tr=a==='r'?'translate(12px,-50%)':a==='l'?'translate(calc(-100% - 12px),-50%)':a==='t'?'translate(-50%,calc(-100% - 9px))':'translate(-50%,9px)';
+return `<button class="pt" data-p="${p.id}" aria-label="${p.n}" aria-pressed="${p.id===lugarSel}" style="left:${x/M.w*100}%;top:${y/M.h*100}%"><i></i></button><span class="lb ${p.id===lugarSel?'on':''}" style="left:${x/M.w*100}%;top:${y/M.h*100}%;transform:${tr}">${p.n}</span>`}).join('')}${extra}</div>`;
+$('#mdica').textContent=mapaAt==='regiao'?'Arraste o mapa para os lados. Toque em Terra Santa para ver de perto.':'Terra Santa hoje: Israel e territórios palestinos.';
+$('#mseg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mapaAt));
+if(mapaAt==='regiao'&&!box._sc){const[tx]=proj(M,35.2,31.8);box.scrollLeft=tx/M.w*larg-box.clientWidth*.55;box._sc=1}
+lugar()}
+function lugar(){const p=LUG.find(x=>x.id===lugarSel),L=$('#lugar');if(!p||p.mapa!==mapaAt){L.style.display='none';return}L.style.display='';L.style.animation='none';L.offsetHeight;L.style.animation='';
+const info=lugarInfo(p.id);
+L.innerHTML=`<div style="display:flex;align-items:center;gap:10px"><span class="band">${info.f}</span><span style="display:grid;gap:2px;margin-left:4px"><span class="serif" style="font-size:25px;font-weight:600;line-height:1.05">${p.n}</span><span style="font-size:12px;color:var(--mute)">${p.hoje}</span></span></div>
+<div>${p.h.map((h,k)=>{const x=h.m?EST.milagres.find(m=>m.id===h.m):h;return `<button class="hist" data-h="${k}"><span style="flex:1;display:grid;gap:2px">${h.m?'<b>Milagre de Jesus</b>':''}<span class="tt">${x.t}</span><span class="rf">${x.ref}</span></span>${V}</button>`}).join('')}</div>`}
+$('#mseg').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){mapaAt=b.dataset.m;const f=LUG.find(p=>p.mapa===mapaAt&&p.id===lugarSel);if(!f)lugarSel=mapaAt==='terra'?'jerusalem':'egito';mapa()}});
+$('#mapa').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;if(b.dataset.p==='__terra'){mapaAt='terra';lugarSel='jerusalem';mapa();return}lugarSel=b.dataset.p;mapa();setTimeout(()=>$('#lugar').scrollIntoView({behavior:'smooth',block:'nearest'}),60)});
+$('#lugar').addEventListener('click',e=>{const h=e.target.closest('[data-h]');if(!h)return;const p=LUG.find(x=>x.id===lugarSel);const lista=p.h.map(x=>x.m?Object.assign({mil:1},EST.milagres.find(m=>m.id===x.m)):Object.assign({lugar:p.id},x));historia(lista,+h.dataset.h)});
+function abreLugar(id){id=ALIAS_L[id]||id;const p=LUG.find(x=>x.id===id);if(!p)return;mapaAt=p.mapa;lugarSel=id;ir('mapa');mapa();setTimeout(()=>$('#lugar').scrollIntoView({block:'nearest'}),80)}
+let HL=[],HI=0;
+function historia(lista,k){HL=lista;HI=k;const h=HL[HI],pl=lugarInfo(h.lugar);
+$('#histIn').innerHTML=`<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 12px 0"><button class="redondo" id="hFecha" aria-label="Voltar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E2430" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><span style="font-size:12px;color:var(--mute);padding-right:14px">${HI+1} de ${HL.length}</span></div>
+<div style="padding:8px 24px 36px;display:grid;gap:14px">
+${pl?`<button data-hl="${pl.id}" style="display:flex;align-items:center;gap:10px;text-align:left"><span class="band" style="width:36px;height:24px">${pl.f.split('</span>')[0]}</span><span style="font-size:13px;color:var(--agua);font-weight:600">${pl.nome} · ver no mapa</span></button>`:''}
+<p class="kick">${h.mil?'Milagre de Jesus':'História bíblica'}</p>
+<h1 class="serif" style="font-size:34px;line-height:1.08">${h.t}</h1>
+<p style="font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--agua)">${h.ref.toUpperCase()}</p>
+<p style="font-family:Literata,Georgia,serif;font-size:18px;line-height:1.75;color:#262B35;text-wrap:pretty">${h.txt}</p>
+<div style="background:linear-gradient(160deg,#FBF3E1,#F4E7CB);border-radius:20px;padding:16px 18px;display:grid;gap:4px"><span class="kick" style="font-size:11px">${h.mil?'O que isso revela sobre Jesus':'O que isso ensina'}</span><span class="serif" style="font-size:19px;line-height:1.4">${h.l}</span></div>
+<button class="btn prim" data-href="${h.ref}" style="height:54px">Ler em ${h.ref}</button>
+<div style="display:flex;gap:10px">${HI>0?'<button class="btn leve" data-hn="-1" style="flex:1">‹ Anterior</button>':''}${HI<HL.length-1?'<button class="btn leve" data-hn="1" style="flex:1">Próxima ›</button>':''}</div></div>`;
+$('#hist').classList.add('on');$('#hist').scrollTop=0}
+$('#histIn').addEventListener('click',e=>{if(e.target.closest('#hFecha'))return $('#hist').classList.remove('on');const r=e.target.closest('[data-href]');if(r)return abreRef(r.dataset.href);const n=e.target.closest('[data-hn]');if(n)return historia(HL,HI+ +n.dataset.hn);const l=e.target.closest('[data-hl]');if(l){$('#hist').classList.remove('on');abreLugar(l.dataset.hl)}});
+function milTab(){if(!EST)return;const M=EST.milagres;$('#milTab').innerHTML=`<div style="display:grid;gap:12px"><p class="kick">Conheça Jesus</p><h1 class="serif" style="font-size:38px;line-height:1.05">Os milagres de Jesus</h1><p style="font-size:15px;color:var(--soft);line-height:1.55">Os milagres não eram espetáculo. Eram sinais de quem Jesus é: Deus que se importa, que cura, que perdoa e que vence a morte. Toque em cada um para conhecer a história.</p>
+${M.map((m,k)=>{const pl=lugarInfo(m.lugar);return `<button class="card" data-mg="${k}" style="display:flex;align-items:center;gap:14px;padding:16px;text-align:left;width:100%"><span style="width:40px;height:40px;border-radius:20px;background:#F6EEDD;color:var(--ouroT);display:flex;align-items:center;justify-content:center;font-weight:600;flex:none" class="serif">${k+1}</span><span style="flex:1;display:grid;gap:2px"><span class="serif" style="font-size:19px;font-weight:600;line-height:1.2">${m.t}</span><span style="font-size:12px;color:var(--mute)">${m.ref}${pl?' · '+pl.nome:''}</span></span>${V}</button>`}).join('')}</div>`}
+function milagres(){ir('milagres')}
+$('#milTab').addEventListener('click',e=>{const m=e.target.closest('[data-mg]');if(m)historia(EST.milagres.map(x=>Object.assign({mil:1},x)),+m.dataset.mg)});
+
+const JOR=[
+{t:'Não Se Turbe',s:'7 dias em João 14',d:['João 14:1-3 · Um lugar preparado','João 14:4-7 · O caminho, a verdade e a vida','João 14:8-14 · Quem vê Jesus vê o Pai','João 14:15-17 · O Consolador','João 14:18-21 · Não vos deixarei órfãos','João 14:22-26 · Ele vos ensinará','João 14:27-31 · A paz que o mundo não dá']},
+{t:'O Peso do Nome',s:'7 dias para homens',d:['Gênesis 2:15 · Cultivar e guardar','Josué 24:15 · Eu e a minha casa','Salmos 127:1 · Se o Senhor não edificar','Provérbios 20:7 · O justo e seus filhos','Efésios 5:25 · Amar como Cristo amou','Efésios 6:4 · Pais que educam no Senhor','1 Coríntios 16:13 · Sede fortes']},
+{t:'A Fé Dentro de Casa',s:'7 dias para casais',d:['Gênesis 2:24 · Uma só carne','Eclesiastes 4:12 · O cordão de três dobras','Rute 1:16 · Aonde fores, irei eu','Provérbios 31:10 · Mulher virtuosa','Efésios 4:2-3 · Suportando em amor','Colossenses 3:13-14 · Perdoai-vos','1 Coríntios 13:4-7 · O amor é paciente']},
+{t:'Do Outro Lado do Oceano',s:'7 dias para quem atravessa um mar',d:['Isaías 43:1-3 · Quando passares pelas águas','Marcos 4:35-41 · Passemos para o outro lado','Mateus 14:22-33 · Andando sobre as águas','Salmos 13:1-6 · Até quando?','2 Coríntios 12:7-10 · A minha graça te basta','João 21:1-17 · A praia do recomeço','Hebreus 11:13-16 · Uma pátria melhor']},
+{t:'Entre Obras e o Chamado',s:'7 dias de recomeço',d:['Gênesis 2:7 · O sopro de vida','Salmos 40:1-3 · Tirou-me de um poço','Lucas 15:11-24 · O filho que voltou','Ezequiel 37:1-10 · Ossos que voltam a viver','2 Coríntios 5:17 · Nova criatura','Efésios 2:8-10 · Feitura dele','Filipenses 1:6 · Ele completará a obra']}];
+let jSel=-1;const jFeito=ls.get('jor',{});
+const OK='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
+function jor(){$('#jejum').style.display=jSel>=0?'none':'';if($('#plano'))$('#plano').style.display=jSel>=0?'none':'';$('#jorTit').style.display=jSel>=0?'none':'';
+$('#jorLista').innerHTML=jSel>=0?'':JOR.map((j,i)=>{const f=(jFeito[i]||[]).length,nx=j.d.findIndex((_,k)=>!(jFeito[i]||[]).includes(k)),cap=LIVROS.find(l=>l.jor===i);return `<button class="card jor" data-j="${i}" style="display:flex;gap:16px;align-items:center">${cap?`<span style="width:58px;aspect-ratio:2/3;flex:none;border-radius:2px 4px 4px 2px;overflow:hidden;box-shadow:0 4px 12px #1E243026">${CAPAS[cap.c]}</span>`:''}<span style="flex:1;display:grid;gap:7px"><span class="serif" style="font-size:23px;font-weight:600;line-height:1.1">${j.t}</span><span style="font-size:13px;color:var(--mute)">${j.s}</span><span class="bar"><i style="width:${f/j.d.length*100}%"></i></span><span style="font-size:13px;font-weight:600;color:${f===j.d.length?'var(--ouroT)':'var(--agua)'}">${f===j.d.length?'Jornada concluída':f===0?'Começar no dia 1 ›':'Continuar no dia '+(nx+1)+' ›'}</span></span></button>`}).join('');
+if(jSel<0){$('#jorDet').innerHTML='';return}const j=JOR[jSel],f=jFeito[jSel]||[],nx=j.d.findIndex((_,k)=>!f.includes(k));
+$('#jorDet').innerHTML=`<button id="jVolta" style="height:44px;color:var(--agua);font-size:14px;font-weight:600">‹ Todas as jornadas</button><h2 class="serif" style="font-size:32px;margin:6px 0 4px">${j.t}</h2><p style="color:var(--mute);margin-bottom:6px">${j.s} · ${f.length} de ${j.d.length} feitos</p><p style="font-size:13px;color:var(--mute);margin-bottom:14px">Um dia por vez. Leia o texto e toque no círculo para marcar o dia como feito.</p>${j.d.map((d,k)=>{const[ref,tt]=d.split(' · ');return `<div class="dia ${k===nx?'prox':''}"><button class="ck" data-k="${k}" aria-pressed="${f.includes(k)}" aria-label="Marcar dia ${k+1} como feito" style="${f.includes(k)?'background:var(--agua);border-color:var(--agua)':''}">${f.includes(k)?OK:''}</button><span style="flex:1;display:grid;gap:1px"><span style="font-size:12px;color:${k===nx?'var(--agua)':'var(--mute)'};font-weight:${k===nx?600:400}">Dia ${k+1}${k===nx?' · próximo':''}</span><span style="font-weight:500">${tt}</span><span style="font-size:13px;color:var(--mute)">${ref}</span>${(JW[jSel]||[])[k]?`<span style="font-size:14px;color:var(--soft);line-height:1.55;margin-top:6px;font-family:Literata,Georgia,serif">${JW[jSel][k]}</span>`:''}</span><button class="lerB" data-ref="${ref}">Ler</button></div>`}).join('')}`}
+$('#v-jornadas').addEventListener('click',e=>{const a=e.target.closest('[data-j]');if(a){jSel=+a.dataset.j;jor();window.scrollTo(0,0);return}if(e.target.closest('#jVolta')){jSel=-1;jor();return}const lr=e.target.closest('[data-ref]');if(lr){abreRef(lr.dataset.ref);return}const k=e.target.closest('[data-k]');if(k){const f=jFeito[jSel]||[];const n=+k.dataset.k;jFeito[jSel]=f.includes(n)?f.filter(x=>x!==n):[...f,n];ls.set('jor',jFeito);if(!f.includes(n)){track('jornada_dia',{j:jSel,d:n});try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}if(jFeito[jSel].length===JOR[jSel].d.length){faiscas(k);toast('Jornada concluída! Que Deus firme o que você leu.')}}jor()}});
+
+
+
+const LOJA={obras:'ua224468',casa:'ua224481',oceano:'ua224496',peso:'ua224510',turbe:'ua224518'};
+const AMAZON={}; // links diretos da Amazon: preencher quando o autor enviar
+const linkAmazon=l=>AMAZON[l.k]||'https://www.amazon.com.br/s?k='+encodeURIComponent(l.t+' '+(l.k==='casa'?'Jamilla Mendes':'Nilmar Júnior'))+'&i=stripbooks';
+const linkUiclap=l=>LOJA[l.k]?'https://loja.uiclap.com/titulo/'+LOJA[l.k]+'/':null;
+function compraHTML(l,peq){return `<div style="display:grid;grid-template-columns:${linkUiclap(l)?'1fr 1fr':'1fr'};gap:8px"><a class="btn ${peq?'leve':'prim'}" href="${linkAmazon(l)}" target="_blank" rel="noopener" style="height:${peq?46:52}px;padding:0 12px;font-size:14px;white-space:nowrap;${peq?'':'background:#1E2430;box-shadow:none'}" data-compra="amazon:${l.k}">Comprar na Amazon</a>${linkUiclap(l)?`<a class="btn leve" href="${linkUiclap(l)}" target="_blank" rel="noopener" style="height:${peq?46:52}px;padding:0 12px;font-size:14px;white-space:nowrap" data-compra="uiclap:${l.k}">Comprar na UICLAP</a>`:''}</div>`}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-compra]');if(a){const[lj,k]=a.dataset.compra.split(':');track('compra_clique',{lj,k})}},true);
+// recomendações
+const REC_SENT={'Com medo':'turbe','Ansioso':'turbe','Cansado':'turbe','Sem direção':'tres','Culpado':'obras','Triste':'obras','Sozinho':'oceano','Grato':'raiz','Feliz':'raiz','Em paz':'casa','Esperançoso':'oceano','Forte':'peso'};
+const REC_OBJ={paz:'turbe',familia:'casa',conhecer:'obras',ler:'tres',orar:'oceano',jejum:'peso'};
+function recCard(k,motivo){const i=LIVROS.findIndex(x=>x.k===k);if(i<0)return '';const l=LIVROS[i];return `<div class="card" style="padding:14px;display:flex;gap:14px;align-items:center;background:linear-gradient(160deg,#FFFDF8,#F7F0E2)"><button data-rec="${i}" style="width:62px;aspect-ratio:2/3;flex:none;border-radius:2px 4px 4px 2px;overflow:hidden;box-shadow:0 4px 12px #1E243030">${CAPAS[l.c]}</button><span style="flex:1;display:grid;gap:4px"><span class="kick" style="font-size:10.5px">${motivo}</span><span class="serif" style="font-size:18px;font-weight:600;line-height:1.15">${l.t}</span><span style="display:flex;gap:12px;margin-top:2px"><button data-rec="${i}" style="font-size:13px;font-weight:600;color:var(--agua)">Ler amostra</button><a href="${linkAmazon(l)}" target="_blank" rel="noopener" data-compra="amazon:${l.k}" style="font-size:13px;font-weight:600;color:var(--ouroT);text-decoration:none">Comprar ›</a></span></span></div>`}
+document.addEventListener('click',e=>{const r=e.target.closest('[data-rec]');if(r){obra(+r.dataset.rec)}});
+const CAPAS={turbe:'<img src="capas/turbe.jpg" alt="Capa do livro Não Se Turbe" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover">',peso:'<img src="capas/peso.jpg" alt="Capa do livro O Peso do Nome" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover">',casa:'<img src="capas/casa.jpg" alt="Capa do livro A Fé Dentro de Casa" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover">',oceano:'<img src="capas/oceano.jpg" alt="Capa do livro Do Outro Lado do Oceano" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover">',obras:'<img src="capas/obras.jpg" alt="Capa do livro Entre Obras e o Chamado" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover">',raiz:'<img src="capas/raiz.jpg" alt="Capa do livro A Raiz de Todos os Males" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover">',tres:'<img src="capas/tres.jpg" alt="Capa do livro Três Dias de Caminhada" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover">'};
+const LIVROS=[
+{k:'turbe',t:'Não Se Turbe',s:'Palavras de Jesus para quem está com medo',a:'Nilmar Júnior',ref:'João 14:1',leia:'Leia João 14',txt:'Jesus falou de paz na noite mais difícil. Um capítulo por dia para enfrentar o medo com a Palavra.',jor:0,c:'turbe',fundo:'linear-gradient(160deg,#E9EEF5,#D6DFEA)'},
+{k:'peso',t:'O Peso do Nome',s:'O homem que Deus chama de filho',a:'Nilmar Júnior',ref:'Gênesis 3:9',leia:'Leia Gênesis 3',txt:'Do jardim do Éden ao jardim do Getsêmani: o que significa carregar o nome de Cristo.',jor:1,c:'peso',fundo:'linear-gradient(160deg,#F6F0E4,#EADFCB)'},
+{k:'casa',t:'A Fé Dentro de Casa',s:'O que vivemos com Deus quando ninguém está olhando',a:'Nilmar Júnior e Jamilla Mendes',ref:'Eclesiastes 4:12',leia:'Leia Eclesiastes 4',txt:'Um devocional de 365 dias para casais, com a Palavra no centro de cada problema real.',jor:2,c:'casa',fundo:'linear-gradient(160deg,#E7EEE6,#D3E0D4)'},
+{k:'oceano',t:'Do Outro Lado do Oceano',s:'A vida com Deus entre os silêncios, os nãos e as promessas cumpridas',a:'Nilmar Júnior',ref:'Isaías 43:2',leia:'Leia Isaías 43',txt:'Deus está do outro lado de tudo o que você atravessa.',jor:3,c:'oceano',fundo:'linear-gradient(160deg,#EEF3F9,#DCE6F2)'},
+{k:'obras',t:'Entre Obras e o Chamado',s:'Quando Jesus encontra um homem no abismo e transforma ruínas em propósito',a:'Nilmar Júnior',ref:'Gênesis 2:7',leia:'Leia Gênesis 2',txt:'O Deus que forma o homem do pó ainda sopra vida em quem está no fundo do poço.',jor:4,c:'obras',fundo:'linear-gradient(160deg,#F7EFE4,#EBDCC8)'},
+{k:'raiz',t:'A Raiz de Todos os Males',s:'O que o dinheiro faz com o coração de quem o persegue',a:'Nilmar Júnior',ref:'1 Timóteo 6:10',leia:'Leia 1 Timóteo 6',txt:'O amor ao dinheiro e os altares que roubam o lugar de Deus. Um livro sobre contentamento, gratidão e mordomia.',c:'raiz',fundo:'linear-gradient(160deg,#F6EFE2,#E8DCC4)'},
+{k:'tres',t:'Três Dias de Caminhada',s:'A fé que se constrói no caminho',a:'Nilmar Júnior',ref:'Gênesis 22:1-14',leia:'Leia Gênesis 22',txt:'Abraão, o pai da fé, em três dias: sair, esperar e entregar. A fé não nasce pronta, ela se constrói no caminho.',c:'tres',fundo:'linear-gradient(160deg,#F7EEE2,#EBDDC7)'}];
+const semana=Math.floor((nDia+3)/7);
+const indHoje=((semana%LIVROS.length)+LIVROS.length)%LIVROS.length;
+let indSel=indHoje;
+function IND(){return LIVROS[indHoje]}
+function indic(){const l=LIVROS[indSel];
+$('#indSec').innerHTML=`<p class="kick">${indSel===indHoje?'Indicação da semana':'Da estante do autor'}</p>
+<div class="card indc"><div class="indPal" role="button" tabindex="0" aria-label="Abrir o livro ${l.t}" style="background:${l.fundo};cursor:pointer"><span class="capaG">${CAPAS[l.c]}</span></div>
+<div class="indB"><h3>${l.t}</h3><p class="st">${l.s}</p><p class="au">${l.a}</p><p class="tx">${l.txt}</p>
+<div class="indAc"><button class="btn prim" data-ilv="${indSel}">Ler amostra</button><a class="btn leve" href="${linkAmazon(l)}" target="_blank" rel="noopener" data-compra="amazon:${l.k}">Comprar</a><button class="btn leve" data-iref="${l.ref}">${l.leia}</button>${l.jor!=null?`<button class="btn leve" data-ijor="${l.jor}">Jornada de 7 dias</button>`:''}</div></div></div>
+<p class="kick" style="margin-top:14px;color:var(--mute)">Estante do autor</p>
+<div class="estante">${LIVROS.map((b,k)=>`<button data-ilv="${k}" aria-pressed="${k===indSel}"><span class="mini">${CAPAS[b.c]}</span><span class="n">${b.t}</span></button>`).join('')}</div>`}
+$('#indSec').addEventListener('click',e=>{const r=e.target.closest('[data-iref]');if(r)return abreRef(r.dataset.iref);const j=e.target.closest('[data-ijor]');if(j){jSel=+j.dataset.ijor;jor();ir('jornadas');return}const k=e.target.closest('[data-ilv]');if(k){obra(+k.dataset.ilv);return}if(e.target.closest('.indPal'))obra(indSel)});
+indic();
+
+const JTIPOS=[['12','12 horas',12,'Do momento em que começar até a próxima refeição, 12 horas depois. Bom para começar.'],['18','18 horas',18,'Pule o café da manhã e o almoço e quebre o jejum no fim da tarde.'],['24','24 horas',24,'Um dia inteiro, de uma refeição até a mesma refeição do dia seguinte. Beba bastante água.'],['daniel','Jejum de Daniel',24,'Um dia só com frutas, legumes e água, como Daniel (Daniel 1:12).'],['redes','Sem redes sociais',24,'Um dia longe das redes sociais e da TV, com esse tempo entregue a Deus.']];
+const JV=[['Porém tu, quando jejuares, unge tua cabeça e lava teu rosto… e teu Pai, que vê em segredo, ele te recompensará.','MATEUS 6:17-18 · BL'],['Por acaso não é este o jejum que eu escolheria: que soltes os nós de perversidade, que desfaças as amarras do jugo?','ISAÍAS 58:6 · BL'],['Convertei-vos a mim com todo o vosso coração, com jejum, choro e pranto.','JOEL 2:12 · BL'],['Assim jejuamos, e pedimos isto a nosso Deus; e ele atendeu a nossas orações.','ESDRAS 8:23 · BL'],['Não só de pão viverá o ser humano, mas de toda a palavra que sai da boca de Deus.','MATEUS 4:4 · BL']];
+let jTipo=ls.get('jtipo','18');
+const hh=ms=>{const m=Math.max(0,Math.floor(ms/6e4));return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+function jejum(){const J=ls.get('jejum',null),H=ls.get('jejuns',[]),ok=H.filter(x=>x.ok).length,box=$('#jejum');
+if(!J){const t=JTIPOS.find(x=>x[0]===jTipo)||JTIPOS[1];
+box.innerHTML=`<div class="card jj"><p class="kick">Jejum</p><h2 class="serif" style="font-size:28px;line-height:1.1">Separe um tempo só para Deus</h2>
+<p class="vv">“${JV[0][0]}”<b>${JV[0][1]}</b></p>
+<p style="font-size:15px;color:var(--soft)">Jesus disse “quando jejuares”, e não “se jejuares”. O jejum não muda Deus, muda você: tira o foco do prato e da tela e coloca n’Ele.</p>
+<p style="font-size:13px;font-weight:600;color:var(--ink);margin-top:4px">Escolha o seu jejum</p>
+<div class="jtipos">${JTIPOS.map(x=>`<button data-jt="${x[0]}" aria-pressed="${x[0]===t[0]}">${x[1]}</button>`).join('')}</div>
+<p style="font-size:14px;color:var(--mute)">${t[3]}</p>
+<label for="jMot" style="font-size:13px;font-weight:600;color:var(--ink);margin-top:4px">Pelo que você vai jejuar?</label>
+<textarea id="jMot" style="min-height:76px" placeholder="Ex.: pela salvação de alguém, por uma decisão, por gratidão…"></textarea>
+<button class="btn prim" id="jIni" style="height:54px">Começar o jejum</button>
+<p class="aviso">Se você tem alguma condição de saúde, está grávida ou amamentando, ou toma remédio contínuo, converse com seu médico antes. Nesse caso, o jejum de redes sociais é um ótimo caminho.</p>
+${ok?`<p style="font-size:13px;color:var(--mute);text-align:center">Você já concluiu ${ok} ${ok===1?'jejum':'jejuns'}. Deus viu cada um em secreto.</p>`:''}</div>`}
+else{const t=JTIPOS.find(x=>x[0]===J.t)||JTIPOS[1],meta=t[2]*36e5,dec=Date.now()-J.ini,pc=Math.min(1,dec/meta),v=JV[Math.floor(dec/36e5)%JV.length],C=2*Math.PI*84;
+box.innerHTML=`<div class="card jj" style="background:linear-gradient(170deg,#FFFDF8,#F7EFDF)"><p class="kick">Em jejum · ${t[1]}</p>
+<div class="anelJ"><svg viewBox="0 0 190 190"><circle cx="95" cy="95" r="84" fill="none" stroke="#EDE3D0" stroke-width="8"/><circle id="jArc" cx="95" cy="95" r="84" fill="none" stroke="var(--ouro)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pc)}" style="transition:stroke-dashoffset 1s"/></svg><div><span class="serif" id="jTempo" style="font-size:44px;font-weight:600;line-height:1">${hh(dec)}</span><span style="font-size:13px;color:var(--mute)">de ${t[2]}h · ${Math.round(pc*100)}%</span></div></div>
+${J.m?`<p style="text-align:center;font-size:14px;color:var(--soft)">Você está jejuando por:<br><b class="serif" style="font-size:19px;font-style:italic;font-weight:500">${esc(J.m)}</b></p>`:''}
+<p class="vv" style="text-align:center">“${v[0]}”<b>${v[1]}</b></p>
+<p class="aviso" style="text-align:center">Quando a fome apertar, transforme cada vontade em uma oração curta: “Senhor, Tu és o meu alimento.”</p>
+<button class="btn ${pc>=1?'prim':'leve'}" id="jFim" style="height:52px">${pc>=1?'Concluir o jejum':'Concluir agora'}</button>
+${pc<1?'<button id="jPara" style="height:40px;font-size:13px;color:var(--mute)">Encerrar antes do tempo</button>':''}</div>`}
+const hj=$('#jjHojeSec');
+hj.innerHTML=J?`<button class="card jjHoje" data-irjj><span class="jjIco"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B8913F" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></span><span style="flex:1;display:grid;gap:2px"><span style="font-size:12px;color:var(--mute)">Você está em jejum</span><span class="serif" style="font-size:22px;font-weight:600" id="jHojeT">${hh(Date.now()-J.ini)} de ${(JTIPOS.find(x=>x[0]===J.t)||JTIPOS[1])[2]}h</span></span>${V}</button>`
+:`<button class="card jjHoje" data-irjj><span class="jjIco"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B8913F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 5 6 5 9a5 5 0 0 1-10 0c0-3 2-5 5-9z"/></svg></span><span style="flex:1;display:grid;gap:2px"><span style="font-size:12px;color:var(--mute)">Convite da semana</span><span class="serif" style="font-size:21px;font-weight:600;line-height:1.15">Separe um dia para jejuar</span><span style="font-size:13px;color:var(--mute)">Escolha o tipo e o motivo. O app acompanha você.</span></span>${V}</button>`}
+function jTick(){const J=ls.get('jejum',null);if(!J)return;const t=JTIPOS.find(x=>x[0]===J.t)||JTIPOS[1],dec=Date.now()-J.ini,pc=Math.min(1,dec/(t[2]*36e5));if($('#jTempo'))$('#jTempo').textContent=hh(dec);if($('#jArc'))$('#jArc').style.strokeDashoffset=2*Math.PI*84*(1-pc);if($('#jHojeT'))$('#jHojeT').textContent=hh(dec)+' de '+t[2]+'h'}
+setInterval(jTick,20000);
+$('#jejum').addEventListener('click',e=>{const t=e.target.closest('[data-jt]');if(t){jTipo=t.dataset.jt;ls.set('jtipo',jTipo);const m=$('#jMot').value;jejum();$('#jMot').value=m;return}
+if(e.target.closest('#jIni')){ls.set('jejum',{ini:Date.now(),t:jTipo,m:$('#jMot').value.trim().slice(0,140)});{const tt=JTIPOS.find(x=>x[0]===jTipo)||JTIPOS[1];track('jejum_inicio',{t:jTipo});gancho('__jejumIni',Date.now()+tt[2]*36e5,tt[1])}jejum();window.scrollTo(0,0);toast('Jejum iniciado. Deus está com você neste tempo.');return}
+const f=e.target.closest('#jFim,#jPara');if(f){const J=ls.get('jejum',null),t=JTIPOS.find(x=>x[0]===J.t)||JTIPOS[1],ok=f.id==='jFim',H=ls.get('jejuns',[]);H.push({...J,fim:Date.now(),ok});ls.set('jejuns',H);ls.set('jejum',null);track(ok?'jejum_fim':'jejum_parou',{t:J.t});gancho('__jejumFim');if(ok){faiscas(f);try{navigator.vibrate&&navigator.vibrate([20,40,30])}catch(e){}toast('Jejum concluído. O Pai que vê em secreto viu você.')}else toast('Tudo bem. Deus vê o coração. Tente de novo outro dia.');jejum();euStats()}});
+$('#jjHojeSec').addEventListener('click',e=>{if(e.target.closest('[data-irjj]')){jSel=-1;jor();ir('jornadas')}});
+function euStats(){const n=seq(),b=melhor(),tot=new Set(lidos).size,cap=Object.keys(capLidos).length,jj=ls.get('jejuns',[]).filter(x=>x.ok).length;
+$('#euStats').innerHTML=`<div class="card" style="padding:22px;display:grid;gap:18px"><div style="display:flex;align-items:center;gap:16px"><span class="lampa">${lampSvg(lidos.includes(nDia)?.75+Math.min(n,30)/30*.45:n>0?.5:.3,n>0)}</span><span style="display:grid;gap:2px"><span class="serif" style="font-size:40px;font-weight:600;line-height:1">${n}</span><span style="font-size:14px;color:var(--mute)">${n===1?'dia seguido':'dias seguidos'} com a Palavra</span></span></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">${[[b,'Maior sequência'],[tot,'Dias com a Palavra'],[cap,'Capítulos lidos'],[jj,'Jejuns concluídos'],[ls.get('pedidos',[]).filter(x=>x.r).length,'Orações respondidas'],[Object.keys(GRF).length,'Versículos grifados']].map(x=>`<div style="background:var(--bg);border-radius:16px;padding:12px 14px;display:grid"><span class="serif" style="font-size:26px;font-weight:600">${x[0]}</span><span style="font-size:12px;color:var(--mute)">${x[1]}</span></div>`).join('')}</div>
+<div style="display:grid;gap:8px"><span class="kick" style="color:var(--mute)">Marcos</span><div style="display:flex;gap:8px;flex-wrap:wrap">${MARCOS.map(m=>`<span style="height:32px;padding:0 12px;border-radius:16px;font-size:12px;font-weight:600;display:flex;align-items:center;${b>=m[0]?'background:#F6EEDD;color:var(--ouroT);border:1px solid #E3C98F':'background:var(--bg);color:#A7A9AE;border:1px solid var(--line)'}">${m[0]} dias</span>`).join('')}</div></div></div>`}
+let obraK=0;
+function obra(k,manter){obraK=k;const l=LIVROS[k],pos=ls.get('lv_'+l.k,null);$('#obraIn').innerHTML=`<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 12px 0"><button class="redondo" id="obraFecha" aria-label="Voltar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E2430" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+<div style="background:${l.fundo};margin:6px 16px 0;border-radius:28px;padding:34px 0;display:flex;justify-content:center"><span style="width:180px;aspect-ratio:2/3;border-radius:3px 6px 6px 3px;overflow:hidden;box-shadow:0 2px 4px #1E243026,0 26px 50px #1E243045">${CAPAS[l.c]}</span></div>
+<div style="padding:22px 22px 40px;display:grid;gap:10px"><h1 class="serif" style="font-size:36px;line-height:1.05">${l.t}</h1><p class="serif" style="font-style:italic;font-size:19px;color:var(--soft);line-height:1.35">${l.s}</p><p style="font-size:13px;color:var(--mute)">${l.a}</p>
+<p style="font-size:15px;color:var(--soft);border-top:1px solid var(--line);padding-top:14px;margin-top:6px">${l.txt}</p>
+<div style="display:grid;gap:10px;margin-top:10px"><button class="btn prim" data-olv="${pos==null?0:pos}" style="height:56px;font-size:16px">${pos==null?'Ler a amostra grátis':'Continuar a amostra'}</button>${l.jor!=null?`<button class="btn leve" data-ojor="${l.jor}" style="height:52px">Fazer a jornada de 7 dias</button>`:''}<button class="btn leve" data-oref="${l.ref}" style="height:52px">${l.leia} na Bíblia</button></div>
+<p style="font-size:13px;font-weight:600;color:var(--ink);margin-top:10px">Tenha o livro impresso ou em e-book</p>${compraHTML(l)}<p style="font-size:12px;color:var(--mute);text-align:center">Comprando, você apoia este ministério e ajuda o app a chegar a mais pessoas.</p>
+<p class="kick" style="color:var(--mute);margin-top:18px">${l.k==='casa'?'Os 365 dias · os 7 primeiros são grátis':'Sumário · o início é grátis'}</p><div class="capl" id="capl"><p style="font-size:13px;color:var(--mute)">Carregando…</p></div></div>`;$('#obra').classList.add('on');if(!manter)$('#obra').scrollTop=0;
+(async()=>{try{if(!LIV[l.k]){const r=await fetch('livros/'+l.k+'.json');LIV[l.k]=await r.json()}const d=LIV[l.k];if(obraK!==k)return;$('#capl').innerHTML=d.caps.map((c,ci)=>`<button data-olv="${ci}" style="${c.bloq?'opacity:.62':''}"><span class="cn2" style="${ci===pos?'color:var(--agua)':''}">${d.dias?c.n.replace('Dia ',''):(c.n&&c.n.length<4?c.n:'')}</span><span style="flex:1;font-size:15px;${ci===pos?'color:var(--agua);font-weight:600':''}">${d.dias?'':c.n&&c.n.length>=4?'<span style="font-size:11px;color:var(--mute);display:block">'+c.n+'</span>':''}${esc(c.t)}</span>${c.bloq?'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8A8F99" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-label="No livro completo"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>':V}</button>`).join('')}catch(e){$('#capl').innerHTML=''}})()}
+$('#obraIn').addEventListener('click',e=>{if(e.target.closest('#obraFecha'))return $('#obra').classList.remove('on');const lv=e.target.closest('[data-olv]');if(lv)return lerLivro(LIVROS[obraK].k,+lv.dataset.olv);const r=e.target.closest('[data-oref]');if(r)return abreRef(r.dataset.oref);const j=e.target.closest('[data-ojor]');if(j){$('#obra').classList.remove('on');jSel=+j.dataset.ojor;jor();ir('jornadas')}});
+const GRF=ls.get('grifos',{});
+$('#vbGrifa').onclick=()=>{let add=selV.some(n=>!GRF[lB+'.'+lC+'.'+n]);selV.forEach(n=>{const k=lB+'.'+lC+'.'+n,el=$('#lTxt').querySelector(`[data-n="${n}"]`);if(add){GRF[k]={t:el.textContent.replace(/^\d+/,'').trim(),ts:Date.now()};el.classList.add('grf')}else{delete GRF[k];el.classList.remove('grf')}el.classList.remove('on')});ls.set('grifos',GRF);selV=[];vb();toast(add?'Versículo grifado. Veja todos em Estudo.':'Grifo removido.')};
+function fimAmostra(B,d){const L=$('#leitor');LC=Math.min(LC,(d.livre||1)-1);
+$('#lTit').innerHTML=`${B.t}<small>Fim da amostra grátis</small>`;$('#lPe').innerHTML='';$('#lCompra').innerHTML='';
+$('#lTxt').innerHTML=`<div style="display:grid;justify-items:center;gap:18px;text-align:center;padding:30px 0 10px"><span style="width:150px;aspect-ratio:2/3;border-radius:3px 6px 6px 3px;overflow:hidden;box-shadow:0 2px 4px #1E243026,0 24px 44px #1E243040">${CAPAS[B.c]}</span>
+<p class="kick">Você leu a amostra</p><p class="serif" style="font-size:30px;line-height:1.15;font-weight:600;max-width:320px">Continue a leitura de ${esc(B.t)}</p>
+<p style="font-family:Inter,sans-serif;font-size:15px;line-height:1.6;color:var(--soft);max-width:330px">${d.dias?'Os 365 dias completos estão no livro impresso e no e-book.':'Os próximos capítulos estão no livro impresso e no e-book.'} Comprando, você apoia este ministério e ajuda o app a chegar a mais pessoas.</p>
+<div style="width:100%;max-width:360px;font-family:Inter,sans-serif">${compraHTML(B)}</div>
+<button class="btn leve" id="fimOutros" style="font-family:Inter,sans-serif">Ver outros livros</button></div>`;L.classList.add('on');L.scrollTop=0;track('amostra_fim',{k:B.k})}
+document.addEventListener('click',e=>{if(e.target.closest('#fimOutros')){fechaLeitor();$('#obra').classList.remove('on');ir('hoje');setTimeout(()=>$('#indSec').scrollIntoView({block:'start'}),80)}});
+async function lerLivro(k,ci){$('#lCred').style.display='none';const B=LIVROS.find(x=>x.k===k);let d=LIV[k];const L=$('#leitor');modo='l';LK=k;selV=[];vb();L.classList.add('on');L.style.setProperty('--fs',fs+'px');
+if(!d){$('#lTxt').innerHTML='<p style="color:var(--mute);font:15px Inter,sans-serif">Carregando o livro…</p>';$('#lPe').innerHTML='';try{const r=await fetch('livros/'+k+'.json');d=LIV[k]=await r.json()}catch(e){$('#lTxt').innerHTML='<p style="color:var(--mute);font:15px Inter,sans-serif">Não foi possível abrir agora. Confira a internet e tente de novo.</p>';return}}
+if(ci<0)return;if(ci>=d.caps.length||d.caps[ci].bloq){return fimAmostra(B,d)}if(ci>=d.caps.length){fechaLeitor();toast('Você terminou o livro. Que Deus firme cada palavra!');return}
+LC=ci;const c=d.caps[ci];ls.set('lv_'+k,ci);track('livro_cap',{k,ci});
+$('#lTit').innerHTML=`${B.t}<small>${d.dias?c.n:(c.n&&!/^(Prólogo|Epílogo)$/.test(c.n)?'Capítulo '+c.n:c.n||'')}</small>`;
+let first=true;const body=c.p.map(x=>{if(x.startsWith('## ')){first=true;return `<h3>${esc(x.slice(3))}</h3>`}if(x.startsWith('>>r ')){return `<p class="bref">${esc(x.slice(4))}</p>`}if(x.startsWith('>> ')){return `<blockquote>${esc(x.slice(3))}</blockquote>`}const cl=first?'bp ni':'bp';first=false;return `<p class="${cl}">${esc(x)}</p>`}).join('');
+$('#lTxt').innerHTML=`<div class="lcab"><p class="kick">${d.dias?c.n:(c.n||B.t)}</p><p class="serif" style="font-size:32px;line-height:1.15;text-align:center;color:inherit;margin-top:4px;max-width:300px">${esc(c.t)}</p><span class="orn" aria-hidden="true"><i></i><svg width="9" height="11" viewBox="45 99 14 17"><path d="M52 100 C52 100 46.5 106.4 46.5 109.4 A5.5 5.5 0 0 0 57.5 109.4 C57.5 106.4 52 100 52 100 Z" fill="#2E6A8E"/></svg><i></i></span></div>`+body;
+$('#lPe').innerHTML=`${ci>0?'<button class="btn leve" data-nav="-1">‹ Anterior</button>':''}<button class="btn prim" data-nav="1">${ci<d.caps.length-1&&!d.caps[ci+1].bloq?(d.dias?'Próximo dia ›':'Próximo capítulo ›'):d.caps[ci+1]&&d.caps[ci+1].bloq?'Continuar a leitura ›':'Concluir o livro'}</button>`;$('#lCompra').innerHTML=(ci%3===2||ci===d.caps.length-1)?`<div style="padding:0 20px 24px;display:grid;gap:10px"><p style="font-size:13px;color:var(--mute);text-align:center">Está gostando de ${esc(B.t)}? Tenha o livro completo.</p>${compraHTML(B,true)}</div>`:'';
+L.scrollTop=0}
+const NOMES=LV.map(l=>l[0].toLowerCase());
+const cache={};let capLidos=ls.get('caps',{}),livroAtual=0,lB=0,lC=1,fs=[17,19,22].includes(ls.get('fs',19))?ls.get('fs',19):19,selV=[];
+async function carrega(b){if(cache[b])return cache[b];const r=await fetch('biblia/'+String(b+1).padStart(2,'0')+'.json');if(!r.ok)throw new Error('falha');return cache[b]=await r.json()}
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const fmt=s=>esc(s).replace(/\{([^}]*)\}/g,'<em>$1</em>');
+let modo='b',LK='',LC=0;const LIV={};
+async function ler(b,c,v){modo='b';$('#lCred').style.display='';$('#lCompra').innerHTML='';lB=b;lC=c;selV=[];vb();const L=$('#leitor');L.classList.add('on');L.style.setProperty('--fs',fs+'px');
+$('#lTit').innerHTML=`${LV[b][0]}<small>Capítulo ${c} de ${LV[b][1]}</small>`;$('#lTxt').innerHTML='<p style="color:var(--mute);font:15px Inter,sans-serif">Carregando…</p>';$('#lPe').innerHTML='';
+let cap;try{cap=(await carrega(b))[c-1]}catch(e){$('#lTxt').innerHTML='<p style="color:var(--mute);font:15px Inter,sans-serif">Não foi possível abrir agora. Confira a internet e tente de novo.</p>';return}
+if(lB!==b||lC!==c)return;
+const vs=cap.map((x,i)=>Array.isArray(x)?x:[i+1,x]);
+$('#lTxt').innerHTML=`<div class="lcab"><p class="kick">${LV[b][0]}</p><p class="num">${c}</p><span class="orn" aria-hidden="true"><i></i><svg width="9" height="11" viewBox="45 99 14 17"><path d="M52 100 C52 100 46.5 106.4 46.5 109.4 A5.5 5.5 0 0 0 57.5 109.4 C57.5 106.4 52 100 52 100 Z" fill="#2E6A8E"/></svg><i></i></span></div>`+vs.map(([n,t])=>`<span class="vs${GRF[b+'.'+c+'.'+n]?' grf':''}" data-n="${n}"><sup>${n}</sup>${fmt(t)} </span>`).join('');
+$('#lPe').innerHTML=`${b>0||c>1?'<button class="btn leve" data-nav="-1">‹ Anterior</button>':''}<button class="btn prim" data-nav="1">${c<LV[b][1]?'Próximo capítulo ›':b<65?LV[b+1][0]+' ›':'Concluir'}</button>`;
+capLidos[b+'.'+c]=1;ls.set('caps',capLidos);track('capitulo',{b,c});ls.set('ultimo',[b,c]);continua();
+L.scrollTop=0;if(v){const el=$('#lTxt').querySelector(`[data-n="${v}"]`);if(el){el.classList.add('on');selV=[v];vb();setTimeout(()=>el.scrollIntoView({block:'center'}),80)}}}
+function navega(d){if(modo==='l')return lerLivro(LK,LC+d);let b=lB,c=lC+d;if(c<1){if(b===0)return;b--;c=LV[b][1]}else if(c>LV[b][1]){if(b===65){fechaLeitor();return}b++;c=1}ler(b,c)}
+function fechaLeitor(){$('#leitor').classList.remove('on');selV=[];vb();if(modo==='l'&&$('#obra').classList.contains('on'))obra(obraK,true);if($('#livro').classList.contains('on'))livro(livroAtual)}
+$('#lFecha').onclick=fechaLeitor;$('#lAnt').onclick=()=>navega(-1);$('#lProx').onclick=()=>navega(1);
+$('#lPe').addEventListener('click',e=>{const n=e.target.closest('[data-nav]');if(n)navega(+n.dataset.nav)});
+let tema=ls.get('tema','');$('#leitor').className='full'+(tema?' '+tema:'');
+function aaMarca(){$('#aaTam').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.fs===fs));$('#aaTema').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tm===tema))}
+$('#lFonte').onclick=()=>{aaMarca();$('#aaSheet').classList.add('on')};$('#aaFundo').onclick=()=>$('#aaSheet').classList.remove('on');
+$('#aaTam').onclick=e=>{const b=e.target.closest('[data-fs]');if(!b)return;fs=+b.dataset.fs;ls.set('fs',fs);$('#leitor').style.setProperty('--fs',fs+'px');aaMarca()};
+$('#aaTema').onclick=e=>{const b=e.target.closest('[data-tm]');if(!b)return;tema=b.dataset.tm;ls.set('tema',tema);const on=$('#leitor').classList.contains('on');$('#leitor').className='full'+(tema?' '+tema:'')+(on?' on':'');aaMarca()};
+function vb(){$('#vbar').classList.toggle('on',selV.length>0)}
+$('#lTxt').addEventListener('click',e=>{if(modo!=='b')return;const s=e.target.closest('.vs');if(!s)return;const n=+s.dataset.n;s.classList.toggle('on');selV=selV.includes(n)?selV.filter(x=>x!==n):[...selV,n].sort((a,b)=>a-b);vb()});
+function txtSel(){const t=selV.map(n=>$('#lTxt').querySelector(`[data-n="${n}"]`).textContent.replace(/^\d+/,'').trim()).join(' ');const r=selV.length>1&&selV[selV.length-1]-selV[0]===selV.length-1?selV[0]+'-'+selV[selV.length-1]:selV.join(',');return `“${t}” ${LV[lB][0]} ${lC}:${r} (Bíblia Livre)`}
+$('#vbCopia').onclick=async()=>{try{await navigator.clipboard.writeText(txtSel());toast('Versículo copiado.')}catch(e){toast('Não foi possível copiar aqui.')}};
+$('#vbShare').onclick=async()=>{const t=txtSel()+'\n\nLido no app Vinde a Mim';try{if(navigator.share){await navigator.share({text:t});return}}catch(e){return}window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')};
+$('#vbLimpa').onclick=()=>{selV=[];$('#lTxt').querySelectorAll('.vs.on').forEach(x=>x.classList.remove('on'));vb()};
+function abreRef(r){const m=r.trim().match(/^(.+?)\s+(\d+)(?::(\d+))?/);if(!m)return;const b=NOMES.indexOf(m[1].toLowerCase());if(b<0)return toast('Livro não encontrado.');ler(b,+m[2],m[3]?+m[3]:0)}
+function continua(){const u=ls.get('ultimo',null),c=$('#continuar'),n=Object.keys(capLidos).length,a=u||[42,1];c.innerHTML=`<span class="ico" style="background:#2E6A8E1A"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E6A8E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg></span><span style="flex:1;display:grid;gap:2px"><span style="font-size:12px;color:var(--mute)">${u?'Continuar lendo':'Comece por aqui'}</span><span class="serif" style="font-size:23px;font-weight:600;line-height:1.1">${LV[a[0]][0]} ${a[1]}</span><span style="font-size:12px;color:var(--mute)">${n} de 1.189 capítulos lidos · Bíblia Livre</span></span>${V}`;c.onclick=()=>ler(a[0],a[1])}
+continua();
+$('#lerCap').onclick=()=>abreRef(D.ref);
+// ---------- cópia de segurança (funciona sem conta)
+function bkDados(){const o={app:'vinde-a-mim',versao:1,em:new Date().toISOString(),dados:{}};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('vinde_')&&!k.startsWith('vinde__')){try{o.dados[k.slice(6)]=JSON.parse(localStorage.getItem(k))}catch(e){}}}return o}
+function bkInfo(){const u=ls.get('bk_ultimo',null),el=$('#bkInfo');if(!el)return;el.textContent=u?'Última cópia salva em '+new Date(u).toLocaleDateString('pt-BR',{day:'numeric',month:'long'})+'. Salve de novo de vez em quando.':'Guarde sua caminhada num arquivo para não perder nada se trocar ou formatar o celular.'}
+$('#bkSalva').onclick=async()=>{const o=bkDados(),txt=JSON.stringify(o),nome='vinde-a-mim-copia-'+new Date().toISOString().slice(0,10)+'.json';
+try{const f=new File([txt],nome,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Cópia do Vinde a Mim'});ls.set('bk_ultimo',Date.now());bkInfo();return toast('Cópia pronta. Guarde no Drive, iCloud ou WhatsApp.')}}catch(e){if(e&&e.name==='AbortError')return}
+if(window.__salvaArquivo&&await window.__salvaArquivo(nome,txt)){ls.set('bk_ultimo',Date.now());bkInfo();return}
+try{if(window.claude&&window.claude.use){const dl=await window.claude.use('downloads');if(dl){await dl.save({filename:nome,data:txt});ls.set('bk_ultimo',Date.now());bkInfo();return toast('Cópia salva nos seus arquivos.')}if(window.parent!==window)return toast('Para salvar a cópia aqui, use o app instalado. Nele a cópia vai para o Drive, iCloud ou WhatsApp.')}}catch(e){return toast('A cópia não foi salva.')}
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=nome;document.body.appendChild(a);a.click();a.remove();ls.set('bk_ultimo',Date.now());bkInfo();toast('Cópia salva nos seus arquivos.')};
+$('#bkRestaura').onclick=()=>$('#bkArq').click();
+$('#bkArq').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(o.app!=='vinde-a-mim'||!o.dados)throw 0;const atual=bkDados().dados,d=o.dados;
+const uni=(x,y)=>[...new Set([...(x||[]),...(y||[])])],pk=(x,y,g)=>{const m=new Map();[...(y||[]),...(x||[])].forEach(z=>z&&m.set(g(z),z));return[...m.values()]};
+const r=Object.assign({},d,atual);r.lidos=uni(atual.lidos,d.lidos).sort((a,b)=>a-b);r.caps=Object.assign({},d.caps,atual.caps);r.grifos=Object.assign({},d.grifos,atual.grifos);r.pedidos=pk(atual.pedidos,d.pedidos,z=>z.id).sort((a,b)=>b.id-a.id);r.jejuns=pk(atual.jejuns,d.jejuns,z=>z.ini);r.diario=pk(atual.diario,d.diario,z=>z.q+'|'+z.t);const j=Object.assign({},d.jor);for(const k in(atual.jor||{}))j[k]=uni(atual.jor[k],j[k]);r.jor=j;r.perfil=atual.perfil||d.perfil;r.plano=atual.plano||d.plano;
+for(const k in r){try{localStorage.setItem('vinde_'+k,JSON.stringify(r[k]))}catch(x){}}toast('Cópia restaurada. Abrindo de novo…');setTimeout(()=>location.reload(),900)}catch(x){toast('Este arquivo não é uma cópia do Vinde a Mim.')}e.target.value=''};
+bkInfo();
+let diario=ls.get('diario',[]);
+function ents(){$('#entradas').innerHTML=diario.slice().reverse().map(d=>`<div class="card ent"><span style="font-size:12px;color:var(--mute)">${d.q}</span><p style="white-space:pre-wrap"></p></div>`).join('');[...$('#entradas').querySelectorAll('p')].forEach((p,i)=>p.textContent=diario[diario.length-1-i].t)}
+$('#salvarDiario').onclick=()=>{const t=$('#diario').value.trim();if(!t)return toast('Escreva algo antes de guardar.');diario.push({t,q:new Date().toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'})});ls.set('diario',diario);$('#diario').value='';ents();toast('Guardado no seu diário.')};ents();
+$('#hora').value=ls.get('hora','06:30');$('#hora').onchange=e=>{ls.set('hora',e.target.value);gancho('__hora',e.target.value);toast('A palavra chegará às '+e.target.value+'.')};
+
+const ABAS=[['hoje','Hoje','M5 7 L12 19 L19 7'],['estudo','Bíblia','M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z'],['milagres','Milagres','M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1 M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6z'],['mapa','Mapa','M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z M3 12h18 M12 3c3.5 3 3.5 15 0 18 M12 3c-3.5 3-3.5 15 0 18'],['jornadas','Jornadas','M4 19c3-5 6 1 9-5s4-6 7-9 M17 5h3v3'],['eu','Eu','M12 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8z M5 20c1-4 4-6 7-6s6 2 7 6']];
+$('#abas').innerHTML=ABAS.map(a=>`<button data-a="${a[0]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${a[2]}"/></svg>${a[1]}</button>`).join('');
+function ir(v){if(v==='milagres')milTab();if(v==='estudo'&&typeof dGrifN==='function')dGrifN();if(v==='jornadas'&&typeof plano==='function')plano();document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$('#abas').querySelectorAll('button').forEach(b=>{if(b.dataset.a===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});window.scrollTo(0,0)}
+$('#abas').addEventListener('click',e=>{const x=e.target.closest('[data-a]');if(x){if(x.dataset.a!=='jornadas'){jSel=-1;jor()}ir(x.dataset.a)}});ir('hoje');
+
+
+function diaDoAno(){const m=hoje.getMonth(),d=hoje.getDate(),cum=[0,31,59,90,120,151,181,212,243,273,304,334];return cum[m]+Math.min(d,m===1?28:31)-1}
+function aplicaPalavras(P){const i=diaDoAno(),x=P.dias[i];if(!x)return;const old=DIAS.find(o=>o.ref===x[0]);D={ref:x[0],v:Object.assign({},old?old.v:{},{BL:x[1]}),g:x[2],p:x[3],o:x[4],d:x[5],tema:P.temas[i]};if(!D.v[versao])versao=D.v.ARA?'ARA':'BL';heroTxt();$('#heroKick').textContent='Versículo do dia · '+D.tema}
+// ---------- guia
+function guia(){$('#guiaIn').innerHTML=`<div style="display:flex;align-items:center;padding:12px 12px 0"><button class="redondo" id="gFecha" aria-label="Voltar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E2430" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+<div style="padding:4px 22px 44px;display:grid;gap:14px"><p class="kick">Comece por aqui</p><h1 class="serif" style="font-size:36px;line-height:1.05">Primeira vez com a Bíblia?</h1><p style="font-size:15px;color:var(--soft);line-height:1.6">Não tem problema nenhum começar agora. Aqui vai o essencial, sem complicação.</p>
+${[['O que é a Bíblia','São 66 livros, escritos ao longo de cerca de 1.500 anos, por uns 40 autores diferentes. Mesmo assim, contam uma única história: Deus resgatando o ser humano e trazendo-o de volta para perto d’Ele.'],
+['Antigo Testamento','São os 39 livros escritos antes de Jesus. Falam da criação, do povo de Israel, de reis, de poesia e de profetas que anunciavam a chegada de um Salvador.'],
+['Novo Testamento','São os 27 livros sobre Jesus e a Igreja. Os quatro Evangelhos (Mateus, Marcos, Lucas e João) contam a vida d’Ele. Atos mostra a igreja nascendo. As cartas ensinam como viver. O Apocalipse fala do fim da história.'],
+['Como ler uma referência','“João 3:16” quer dizer: livro de João, capítulo 3, versículo 16. O número antes dos dois-pontos é o capítulo e o número depois é o versículo.'],
+['Por onde começar','Comece pelo Evangelho de João, um capítulo por dia. Ele foi escrito para que você creia que Jesus é o Filho de Deus. Depois leia Marcos, Salmos e Provérbios.'],
+['Quem é Jesus','Jesus é Deus que se fez homem. Viveu sem pecado, morreu na cruz no nosso lugar e ressuscitou ao terceiro dia. Quem crê n’Ele recebe perdão e vida eterna.']].map((x,k)=>`<div class="card" style="padding:18px;display:grid;gap:6px"><span class="kick" style="color:var(--agua)">${k+1}</span><span class="serif" style="font-size:21px;font-weight:600">${x[0]}</span><span style="font-size:15px;color:var(--soft);line-height:1.6">${x[1]}</span></div>`).join('')}
+<div style="background:linear-gradient(160deg,#FBF3E1,#F4E7CB);border-radius:22px;padding:20px;display:grid;gap:8px"><span class="kick">Quer começar uma vida com Jesus?</span><span class="serif" style="font-size:19px;line-height:1.5;font-style:italic">“Jesus, eu reconheço que preciso de Ti. Creio que morreste por mim e ressuscitaste. Perdoa os meus pecados. Eu Te recebo como meu Senhor e Salvador. Amém.”</span><span style="font-size:13px;color:var(--soft)">Se você fez essa oração, conte para alguém e procure uma igreja perto de você.</span></div>
+<button class="btn prim" data-gref="João 1:1" style="height:54px">Começar a ler João 1</button><button class="btn leve" id="gMil" style="height:52px">Conhecer os milagres de Jesus</button></div>`;$('#guia').classList.add('on');$('#guia').scrollTop=0}
+$('#guiaIn').addEventListener('click',e=>{if(e.target.closest('#gFecha'))return $('#guia').classList.remove('on');const r=e.target.closest('[data-gref]');if(r)return abreRef(r.dataset.gref);if(e.target.closest('#gMil')){$('#guia').classList.remove('on');ir('milagres')}});
+// ---------- busca
+const semAc=s=>Array.from(s,ch=>(ch.normalize('NFD')[0]||ch).toLowerCase()).join('');
+function busca(){$('#buscaIn').innerHTML=`<div style="display:flex;align-items:center;gap:6px;padding:12px 12px 0"><button class="redondo" id="bFecha" aria-label="Voltar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E2430" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><form id="bForm" style="flex:1;display:flex;gap:8px;padding-right:8px"><input id="bQ" type="search" placeholder="Ex.: graça, pastor, João 3:16" style="flex:1;height:46px;border-radius:23px;border:1px solid var(--line);background:#fff;padding:0 18px;font:16px Inter,sans-serif;color:var(--ink)" autocomplete="off"><button class="btn prim" style="height:46px;padding:0 18px">Buscar</button></form></div><div id="bRes" style="padding:16px 20px 40px;display:grid;gap:10px"><p style="font-size:14px;color:var(--mute)">Digite uma palavra ou uma referência. A busca é feita na Bíblia Livre completa.</p></div>`;$('#busca').classList.add('on');setTimeout(()=>$('#bQ').focus(),100)}
+async function buscar(q){q=q.trim();if(q.length<3)return toast('Digite pelo menos 3 letras.');const m=q.match(/^(.+?)\s+(\d+)(?::(\d+))?$/);if(m&&NOMES.indexOf(m[1].toLowerCase())>=0){$('#busca').classList.remove('on');return abreRef(q)}
+const R=$('#bRes');R.innerHTML='<p style="font-size:14px;color:var(--mute)" id="bProg">Carregando a Bíblia…</p>';let n=0;
+await Promise.all(LV.map((_,b)=>carrega(b).then(()=>{n++;const p=$('#bProg');if(p)p.textContent='Carregando a Bíblia… '+Math.round(n/66*100)+'%'}).catch(()=>{})));
+const nq=semAc(q),out=[];let tot=0;
+for(let b=0;b<66;b++){const B=cache[b];if(!B)continue;B.forEach((cap,ci)=>cap.forEach((x,vi)=>{const[v,t]=Array.isArray(x)?x:[vi+1,x];if(semAc(t).includes(nq)){tot++;if(out.length<200)out.push([b,ci+1,v,t])}}))}
+const hl=t=>{const tt=fmt(t),i=semAc(tt).indexOf(nq);return i<0?tt:tt.slice(0,i)+'<mark style="background:#F6E3B4;color:inherit;border-radius:3px">'+tt.slice(i,i+q.length)+'</mark>'+tt.slice(i+q.length)};
+R.innerHTML=`<p style="font-size:13px;color:var(--mute)">${tot?tot+' versículo'+(tot>1?'s':'')+' com “'+esc(q)+'”'+(tot>200?' · mostrando os 200 primeiros':''):'Nenhum versículo encontrado.'}</p>`+out.map(([b,c,v,t])=>`<button class="card" data-bv="${b}.${c}.${v}" style="padding:14px 16px;text-align:left;display:grid;gap:4px"><span style="font-size:12px;font-weight:600;color:var(--agua)">${LV[b][0]} ${c}:${v}</span><span style="font-family:Literata,Georgia,serif;font-size:15px;line-height:1.55;color:var(--ink)">${hl(t)}</span></button>`).join('')}
+$('#buscaIn').addEventListener('submit',e=>{e.preventDefault();buscar($('#bQ').value)});
+$('#buscaIn').addEventListener('click',e=>{if(e.target.closest('#bFecha'))return $('#busca').classList.remove('on');const r=e.target.closest('[data-bv]');if(r){const[b,c,v]=r.dataset.bv.split('.').map(Number);ler(b,c,v)}});
+// ---------- grifos
+function grifos(){const K=Object.keys(GRF).sort((a,b)=>GRF[b].ts-GRF[a].ts);$('#grifosIn').innerHTML=`<div style="display:flex;align-items:center;padding:12px 12px 0"><button class="redondo" id="grFecha" aria-label="Voltar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1E2430" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div><div style="padding:4px 22px 40px;display:grid;gap:12px"><p class="kick">Estudo</p><h1 class="serif" style="font-size:36px">Versículos grifados</h1>${K.length?K.map(k=>{const[b,c,v]=k.split('.').map(Number);return `<button class="card" data-gv="${k}" style="padding:16px;text-align:left;display:grid;gap:6px;background:linear-gradient(160deg,#FFFDF7,#FBF3E1)"><span style="font-family:Literata,Georgia,serif;font-size:16px;line-height:1.6">“${esc(GRF[k].t)}”</span><span style="font-size:12px;font-weight:600;color:var(--ouroT)">${LV[b][0]} ${c}:${v}</span></button>`}).join(''):'<p style="font-size:15px;color:var(--mute);line-height:1.6">Você ainda não grifou nenhum versículo. Durante a leitura, toque num versículo e escolha <b>Grifar</b>.</p>'}</div>`;$('#grifos').classList.add('on');$('#grifos').scrollTop=0}
+$('#grifosIn').addEventListener('click',e=>{if(e.target.closest('#grFecha'))return $('#grifos').classList.remove('on');const g=e.target.closest('[data-gv]');if(g){const[b,c,v]=g.dataset.gv.split('.').map(Number);ler(b,c,v)}});
+function dGrifN(){const n=Object.keys(GRF).length;$('#dGrifN').textContent=n?n+(n===1?' versículo marcado':' versículos marcados'):'Os que você marcar na leitura'}
+// ---------- plano anual
+const SEQ=[];LV.forEach((l,b)=>{for(let c=1;c<=l[1];c++)SEQ.push([b,c])});
+function planoDia(d){const a=Math.floor(d*SEQ.length/365),z=Math.floor((d+1)*SEQ.length/365);return SEQ.slice(a,z)}
+function faixa(cs){const g=[];cs.forEach(([b,c])=>{const u=g[g.length-1];if(u&&u.b===b&&u.z===c-1)u.z=c;else g.push({b,a:c,z:c})});return g.map(x=>LV[x.b][0]+' '+x.a+(x.z>x.a?'–'+x.z:'')).join(', ')}
+function plano(){const P=ls.get('plano',null),el=$('#plano');if(!el)return;
+if(!P){el.innerHTML=`<div class="card" style="padding:20px;display:flex;gap:16px;align-items:center;margin-bottom:12px;background:linear-gradient(150deg,#FFFDF8,#F6EEDD)"><span style="flex:1;display:grid;gap:6px"><span class="kick">Plano anual</span><span class="serif" style="font-size:23px;font-weight:600">Bíblia em 1 ano</span><span style="font-size:13px;color:var(--mute)">De Gênesis a Apocalipse, cerca de 3 capítulos por dia.</span><button class="btn prim" id="plIni" style="justify-self:start;margin-top:6px">Começar hoje</button></span></div>`;return}
+const d=Math.min(364,Math.max(0,nDia-P.ini)),cs=planoDia(d),feitos=cs.filter(([b,c])=>capLidos[b+'.'+c]).length,tot=SEQ.filter(([b,c])=>capLidos[b+'.'+c]).length;
+el.innerHTML=`<div class="card" style="padding:20px;display:grid;gap:10px;margin-bottom:12px;background:linear-gradient(150deg,#FFFDF8,#F6EEDD)"><span class="kick">Bíblia em 1 ano · dia ${d+1} de 365</span><span class="serif" style="font-size:22px;font-weight:600;line-height:1.2">${faixa(cs)}</span><span class="bar"><i style="width:${tot/SEQ.length*100}%;background:var(--ouro)"></i></span><span style="font-size:12px;color:var(--mute)">${tot} de ${SEQ.length} capítulos lidos no total</span><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:4px">${cs.map(([b,c])=>`<button class="lerB" data-pl="${b}.${c}" style="${capLidos[b+'.'+c]?'background:var(--aguaT);color:var(--agua)':''}">${capLidos[b+'.'+c]?'✓ ':''}${LV[b][0]} ${c}</button>`).join('')}</div>${feitos===cs.length?'<span style="font-size:13px;color:var(--ouroT);font-weight:600">Leitura de hoje concluída.</span>':''}</div>`}
+$('#plano').addEventListener('click',e=>{if(e.target.closest('#plIni')){ls.set('plano',{ini:nDia});plano();toast('Plano iniciado. Boa leitura!');return}const b=e.target.closest('[data-pl]');if(b){const[x,c]=b.dataset.pl.split('.').map(Number);ler(x,c)}});
+// ---------- oração
+let PED=ls.get('pedidos',[]);
+function pedidos(){const at=PED.filter(p=>!p.r),rs=PED.filter(p=>p.r);
+$('#pedidos').innerHTML=(at.length?at.map(p=>`<div class="card" style="padding:14px 16px;display:grid;gap:10px;margin-top:10px"><p style="white-space:pre-wrap;font-size:15px">${esc(p.t)}</p><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span style="font-size:12px;color:var(--mute);flex:1">${p.o?'Orado '+p.o+(p.o===1?' vez':' vezes'):'Ainda não orado'}</span><button class="lerB" data-po="${p.id}" style="background:var(--aguaT);color:var(--agua)">Orei hoje</button><button class="lerB" data-pr="${p.id}" style="background:#F6EEDD;color:var(--ouroT)">Deus respondeu</button></div></div>`).join(''):'')+
+(rs.length?`<p class="kick" style="margin-top:22px;color:var(--ouroT)">Orações respondidas · ${rs.length}</p>`+rs.map(p=>`<div class="card" style="padding:14px 16px;display:grid;gap:4px;margin-top:10px;background:linear-gradient(160deg,#FFFDF7,#FBF3E1)"><p style="white-space:pre-wrap;font-size:15px">${esc(p.t)}</p><span style="font-size:12px;color:var(--ouroT);font-weight:600">Respondida em ${new Date(p.r).toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'})}</span></div>`).join(''):'')}
+$('#pedAdd').onclick=()=>{const t=$('#pedTxt').value.trim();if(!t)return toast('Escreva o pedido antes de adicionar.');PED.unshift({id:Date.now(),t,o:0,r:0});ls.set('pedidos',PED);track('pedido');$('#pedTxt').value='';pedidos();toast('Pedido anotado. Ore por ele todos os dias.')};
+$('#pedidos').addEventListener('click',e=>{const o=e.target.closest('[data-po]'),r=e.target.closest('[data-pr]');const id=+(o||r||{dataset:{}}).dataset[o?'po':'pr'];const p=PED.find(x=>x.id===id);if(!p)return;if(o){if(p.u===nDia)return toast('Você já marcou este pedido hoje.');p.o++;p.u=nDia;toast('Deus ouviu. Continue orando.')}else{p.r=Date.now();faiscas(r);track('resposta');toast('Que alegria! Guarde este testemunho.')}ls.set('pedidos',PED);pedidos();euStats()});
+// ---------- boas-vindas
+const PERF=ls.get('perfil',null);
+function pvRender(){const o=((ls.get('perfil',{})||{}).obj)||[],box=$('#pvExtra');if(!box)return;const cards=[];
+const C=(id,ic,bg,k,t,sub)=>`<button class="card jjHoje" data-pv="${id}"><span class="jjIco" style="background:${bg}">${ic}</span><span style="flex:1;display:grid;gap:2px"><span style="font-size:12px;color:var(--mute)">${k}</span><span class="serif" style="font-size:20px;font-weight:600;line-height:1.15">${t}</span><span style="font-size:13px;color:var(--mute)">${sub}</span></span>${V}</button>`;
+if(EST){const m=EST.milagres[nDia%EST.milagres.length];cards.push([o.includes('conhecer')?1:5,C('mil','<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B8913F" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="3"/></svg>','#F6EEDD','Milagre do dia',m.t,m.ref)])}
+const P=ls.get('plano',null);cards.push([o.includes('ler')?1:6,C('plano','<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2E6A8E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16"/></svg>','var(--aguaT)',P?'Bíblia em 1 ano':'Plano de leitura',P?faixa(planoDia(Math.min(364,Math.max(0,nDia-P.ini)))):'Bíblia em 1 ano','Cerca de 3 capítulos por dia')]);
+cards.push([o.includes('orar')?1:7,C('orar','<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2E6A8E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4-3-8-6-8-11a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5-4 8-8 11z"/></svg>','var(--aguaT)','Oração','Seus pedidos de oração',PED.filter(x=>!x.r).length?PED.filter(x=>!x.r).length+' pedidos esperando sua oração':'Anote pelo que você quer orar')]);
+if(o.includes('conhecer')&&new Set(lidos).size<10)cards.push([0,C('guia','<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2E6A8E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg>','var(--aguaT)','Para você','Primeira vez com a Bíblia?','Comece por aqui, sem complicação')]);
+if(o.includes('paz'))cards.push([1,C('j0','<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2E6A8E" stroke-width="1.7" stroke-linecap="round"><path d="M4 12c3-4 5 4 8 0s5 4 8 0"/></svg>','var(--aguaT)','Jornada para você','Não Se Turbe','7 dias em João 14 contra o medo')]);
+if(o.includes('familia'))cards.push([1,C('j2','<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2E6A8E" stroke-width="1.7" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H4z"/></svg>','var(--aguaT)','Jornada para você','A Fé Dentro de Casa','7 dias para casais')]);
+{const rk=REC_OBJ[o.find(x=>REC_OBJ[x])]||LIVROS[(nDia>>3)%LIVROS.length].k;const li=LIVROS.findIndex(x=>x.k===rk),l=LIVROS[li];cards.push([2,`<button class="card jjHoje" data-rec="${li}"><span style="width:46px;aspect-ratio:2/3;flex:none;border-radius:2px 4px 4px 2px;overflow:hidden;box-shadow:0 3px 8px #1E243030">${CAPAS[l.c]}</span><span style="flex:1;display:grid;gap:2px"><span style="font-size:12px;color:var(--mute)">Livro recomendado</span><span class="serif" style="font-size:19px;font-weight:600;line-height:1.15">${l.t}</span><span style="font-size:13px;color:var(--mute)">Leia a amostra grátis ou compre o livro</span></span>${V}</button>`])}
+cards.sort((a,b)=>a[0]-b[0]);box.innerHTML=cards.map(c=>c[1]).join('');
+$('#jjHojeSec').style.order=o.includes('jejum')?-1:2;$('#pv').scrollLeft=0}
+$('#pv').addEventListener('click',e=>{const b=e.target.closest('[data-pv]');if(!b)return;const k=b.dataset.pv;if(k==='mil'){const m=EST.milagres[nDia%EST.milagres.length];historia(EST.milagres.map(x=>Object.assign({mil:1},x)),EST.milagres.indexOf(m))}else if(k==='plano'){jSel=-1;jor();ir('jornadas');setTimeout(()=>$('#plano').scrollIntoView({block:'center'}),80)}else if(k==='guia')guia();else if(k==='orar'){ir('eu');setTimeout(()=>$('#pedTxt').scrollIntoView({block:'center'}),80)}else if(k[0]==='j'){jSel=+k.slice(1);jor();ir('jornadas')}});
+function saudar(){pvRender();const n=(ls.get('perfil',{})||{}).nome;$('#saud').textContent=(momento==='manha'?'Bom dia':momento==='tarde'?'Boa tarde':'Boa noite')+(n?', '+n.split(' ')[0]:'')+'.';const o=((ls.get('perfil',{})||{}).obj)||[];const g=$('#guiaHoje');if(false){g.style.display='';g.innerHTML=`<button class="card jjHoje" id="gHoje"><span class="jjIco" style="background:var(--aguaT)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2E6A8E" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg></span><span style="flex:1;display:grid;gap:2px"><span style="font-size:12px;color:var(--mute)">Para você</span><span class="serif" style="font-size:21px;font-weight:600">Primeira vez com a Bíblia?</span><span style="font-size:13px;color:var(--mute)">Comece por aqui, sem complicação.</span></span>${V}</button>`}else g.style.display='none'}
+$('#guiaHoje').addEventListener('click',e=>{if(e.target.closest('#gHoje'))guia()});
+const OBJ=[['ler','Ler mais a Bíblia'],['orar','Orar mais'],['paz','Vencer a ansiedade'],['conhecer','Conhecer Jesus'],['familia','Fortalecer a família'],['jejum','Aprender a jejuar']];
+function boas(){let obj=[];$('#boasIn').innerHTML=`<div style="max-width:420px;margin:0 auto;padding:56px 24px 40px;display:grid;gap:22px"><svg width="40" height="46" viewBox="0 0 100 116" aria-hidden="true"><path d="M18 13 L33 13 L58.6 75.9 L85 13 L89 13 L53 94 L51 94 Z" fill="#B8913F"/><path d="M52 100 C52 100 46.5 106.4 46.5 109.4 A5.5 5.5 0 0 0 57.5 109.4 C57.5 106.4 52 100 52 100 Z" fill="#2E6A8E"/></svg>
+<div style="display:grid;gap:8px"><h1 class="serif" style="font-size:36px;line-height:1.08">Que bom ter você aqui.</h1><p style="font-size:15px;color:var(--soft);line-height:1.6">Três perguntas rápidas para o Vinde a Mim caminhar do seu jeito.</p></div>
+<label style="display:grid;gap:8px"><span style="font-size:14px;font-weight:600">Como você gosta de ser chamado?</span><input id="bNome" type="text" maxlength="30" placeholder="Seu nome" style="height:52px;border-radius:16px;border:1px solid var(--line);background:#fff;padding:0 16px;font:16px Inter,sans-serif;color:var(--ink)"></label>
+<div style="display:grid;gap:10px"><span style="font-size:14px;font-weight:600">O que você mais quer agora?</span><div class="jtipos" id="bObj">${OBJ.map(o=>`<button data-ob="${o[0]}" aria-pressed="false">${o[1]}</button>`).join('')}</div></div>
+<label style="display:grid;gap:8px"><span style="font-size:14px;font-weight:600">Que horas a palavra deve chegar?</span><select id="bHora"><option>05:30</option><option>06:00</option><option selected>06:30</option><option>07:00</option><option>08:00</option><option>12:00</option><option>21:00</option></select></label>
+<button class="btn prim" id="bOk" style="height:56px;font-size:16px">Começar</button><button id="bPula" style="font-size:13px;color:var(--mute);height:36px">Agora não</button></div>`;$('#boas').classList.add('on');
+$('#bObj').onclick=e=>{const b=e.target.closest('[data-ob]');if(!b)return;const k=b.dataset.ob;obj=obj.includes(k)?obj.filter(x=>x!==k):[...obj,k];b.setAttribute('aria-pressed',obj.includes(k))};
+const fim=()=>{ls.set('perfil',{nome:$('#bNome').value.trim(),obj,hora:$('#bHora').value});ls.set('hora',$('#bHora').value);gancho('__hora',$('#bHora').value);$('#hora').value=$('#bHora').value;$('#boas').classList.remove('on');saudar()};
+$('#bOk').onclick=()=>{fim();const n=$('#bNome').value.trim();toast(n?'Seja bem-vindo, '+n.split(' ')[0]+'!':'Seja bem-vindo!')};$('#bPula').onclick=fim}
+// ---------- estudo entry buttons
+$('#dMil').onclick=()=>ir('milagres');$('#dGuia').onclick=guia;$('#dBusca').onclick=busca;$('#dGrif').onclick=grifos;$('#dPlano').onclick=()=>{jSel=-1;jor();ir('jornadas');setTimeout(()=>$('#plano').scrollIntoView({block:'center'}),80)};
+// ---------- load data
+fetch('palavras.json').then(r=>r.json()).then(aplicaPalavras).catch(()=>{});
+Promise.all([fetch('estudo.json').then(r=>r.json()),fetch('mapa/regiao.json').then(r=>r.json()),fetch('mapa/terra.json').then(r=>r.json())]).then(([E,R,T])=>{EST=E;LUG=E.lugares;JW=E.jw;MAPAS={regiao:R,terra:T};mapa();milTab();pvRender();if(jSel>=0)jor()}).catch(()=>{$('#mapa').innerHTML='<p style="padding:40px;text-align:center;color:var(--mute)">Não foi possível carregar o mapa agora.</p>'});
+luz();jejum();euStats();jor();plano();pedidos();saudar();dGrifN();track('abertura');
+window.VINDE={ls,ler,toast,luz,euStats,pedidos,jejum,plano,jor,saudar,lidos,get PED(){return PED},set PED(v){PED=v},geraImg:()=>geraImg(),D:()=>D,esc};
+const sp=$('#splash');function saiSplash(){if(sp._f)return;sp._f=1;sp.classList.add('fora');setTimeout(()=>sp.remove(),1000);if(!ls.get('perfil',null))setTimeout(boas,500)}
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;setTimeout(saiSplash,rm?600:4800);sp.onclick=saiSplash;sp.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')saiSplash()};
+}
+</script>
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="conta.js"></script>
+<script src="native.js"></script>
+</body>
+</html>
