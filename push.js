@@ -38,6 +38,9 @@
     if (!r.ok) throw new Error('servidor ' + r.status);
   }
 
+  // Manda a palavra de hoje na hora, só para este celular (o servidor só aceita quem já está inscrito)
+  const enviaAgora = endpoint => fetch(CFG.supabaseUrl + '/functions/v1/palavra-diaria?teste=' + encodeURIComponent(endpoint), { mode: 'no-cors' });
+
   async function inscreve(hora, pedir) {
     if (!suporta) return false;
     if (Notification.permission === 'denied') return false;
@@ -48,11 +51,13 @@
     }
     const r = reg || await pronto || await navigator.serviceWorker.ready;
     let s = await r.pushManager.getSubscription();
+    const nova = !s;
     if (!s) s = await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(VAPID) });
     const j = s.toJSON();
     await rpc('salvar_inscricao', { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth, p_hora: hora || horaSalva(), p_anon: anon() });
     try { localStorage.setItem('vinde__push', '1'); } catch (e) {}
     desenha();
+    if (nova) enviaAgora(j.endpoint).catch(() => {});
     return true;
   }
 
@@ -107,14 +112,21 @@
       return;
     }
     if (Notification.permission === 'granted' && localStorage.getItem('vinde__push')) {
-      box.innerHTML = p('Aviso ligado. A palavra chega no seu celular às ' + horaSalva() + '.') + `<button id="pushDesliga" style="font-size:13px;color:var(--mute);height:36px;justify-self:start">Desligar o aviso</button>`;
+      box.innerHTML = p('Aviso ligado. A palavra chega no seu celular às ' + horaSalva() + '.') + btn('pushTeste', 'Enviar a palavra agora') + `<button id="pushDesliga" style="font-size:13px;color:var(--mute);height:36px;justify-self:start">Desligar o aviso</button>`;
       return;
     }
     box.innerHTML = btn('pushLiga2', 'Receber a palavra no celular', true) + p('Todo dia, no horário escolhido acima, mesmo sem abrir o app.');
   }
 
   document.addEventListener('click', e => {
-    if (e.target.closest('#pushInstala')) { const i = instalar; instalar = null; if (i) i.prompt(); desenha(); }
+    if (e.target.closest('#pushTeste')) {
+      (async () => {
+        const r = reg || await pronto, s = r && await r.pushManager.getSubscription();
+        if (!s) return inscreve(horaSalva(), true);
+        await enviaAgora(s.endpoint); toast('Enviada. Ela chega em alguns segundos.');
+      })().catch(() => toast('Não foi possível enviar agora. Tente de novo.'));
+    }
+    else if (e.target.closest('#pushInstala')) { const i = instalar; instalar = null; if (i) i.prompt(); desenha(); }
     else if (e.target.closest('#pushNao')) { try { localStorage.setItem('vinde__semconvite', '1'); } catch (x) {} convite(); }
     else if (e.target.closest('#pushLiga,#pushLiga2')) {
       inscreve(horaSalva(), true).then(ok => { if (ok) toast('Pronto! A palavra chega às ' + horaSalva() + '.'); }).catch(() => toast('Não foi possível ligar o aviso agora. Tente de novo.'));
