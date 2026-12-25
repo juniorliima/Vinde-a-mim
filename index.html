@@ -143,6 +143,7 @@ h1,h2,h3,.slide .g,.ceu .verso{letter-spacing:-.015em}
 <button class="btn prim" id="abrirStories">Abrir a palavra de hoje</button>
 <button class="btn leve" id="lerCap" style="margin-top:0">Ler o capítulo inteiro</button>
 </div>
+<div id="avisoHoje"></div>
 <div class="sec"><div class="card cand" id="cand"></div></div>
 <div class="sec">
 <h2 class="serif" style="font-size:29px">Como você está hoje?</h2>
@@ -827,7 +828,7 @@ bkInfo();
 let diario=ls.get('diario',[]);
 function ents(){$('#entradas').innerHTML=diario.slice().reverse().map(d=>`<div class="card ent"><span style="font-size:12px;color:var(--mute)">${d.q}</span><p style="white-space:pre-wrap"></p></div>`).join('');[...$('#entradas').querySelectorAll('p')].forEach((p,i)=>p.textContent=diario[diario.length-1-i].t)}
 $('#salvarDiario').onclick=()=>{const t=$('#diario').value.trim();if(!t)return toast('Escreva algo antes de guardar.');diario.push({t,q:new Date().toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'})});ls.set('diario',diario);$('#diario').value='';ents();toast('Guardado no seu diário.')};ents();
-$('#hora').value=ls.get('hora','06:30');$('#hora').onchange=e=>{ls.set('hora',e.target.value);gancho('__hora',e.target.value);toast('A palavra chegará às '+e.target.value+'.')};
+$('#hora').value=ls.get('hora','06:30');$('#hora').onchange=e=>{ls.set('hora',e.target.value);if(!window.__pushWeb)toast('A palavra chegará às '+e.target.value+'.');window.__falaHora=1;gancho('__hora',e.target.value);window.__falaHora=0};
 
 const ABAS=[['hoje','Hoje','M5 7 L12 19 L19 7'],['estudo','Bíblia','M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z'],['milagres','Milagres','M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1 M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6z'],['mapa','Mapa','M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z M3 12h18 M12 3c3.5 3 3.5 15 0 18 M12 3c-3.5 3-3.5 15 0 18'],['jornadas','Jornadas','M4 19c3-5 6 1 9-5s4-6 7-9 M17 5h3v3'],['eu','Eu','M12 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8z M5 20c1-4 4-6 7-6s6 2 7 6']];
 $('#abas').innerHTML=ABAS.map(a=>`<button data-a="${a[0]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${a[2]}"/></svg>${a[1]}</button>`).join('');
