@@ -6,7 +6,7 @@
   const $ = s => document.querySelector(s);
   const toast = t => { try { window.VINDE.toast(t); } catch (e) {} };
   const nativo = () => { try { return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform()); } catch (e) { return false; } };
-  const horaSalva = () => { try { return JSON.parse(localStorage.getItem('vinde_hora')) || '06:30'; } catch (e) { return '06:30'; } };
+  const HORA = '07:00'; // igual para todos; o servidor também garante
   const iOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const instalado = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const suporta = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
@@ -41,7 +41,7 @@
   // Manda a palavra de hoje na hora, só para este celular (o servidor só aceita quem já está inscrito)
   const enviaAgora = endpoint => fetch(CFG.supabaseUrl + '/functions/v1/palavra-diaria?teste=' + encodeURIComponent(endpoint), { mode: 'no-cors' });
 
-  async function inscreve(hora, pedir) {
+  async function inscreve(pedir) {
     if (!suporta) return false;
     if (Notification.permission === 'denied') return false;
     if (Notification.permission === 'default') {
@@ -54,7 +54,7 @@
     const nova = !s;
     if (!s) s = await r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64(VAPID) });
     const j = s.toJSON();
-    await rpc('salvar_inscricao', { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth, p_hora: hora || horaSalva(), p_anon: anon() });
+    await rpc('salvar_inscricao', { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth, p_hora: HORA, p_anon: anon() });
     try { localStorage.setItem('vinde__push', '1'); } catch (e) {}
     desenha();
     if (nova) enviaAgora(j.endpoint).catch(() => {});
@@ -72,13 +72,10 @@
     toast('Aviso diário desligado.');
   }
 
-  // Chamado pelo app quando a pessoa escolhe o horário (boas-vindas ou aba Eu)
-  window.__hora = h => {
-    const fala = window.__falaHora;
-    inscreve(h, true).then(ok => {
-      if (ok) toast('Pronto! A palavra chega no seu celular às ' + h + '.');
-      else if (fala) toast('Horário guardado. O aviso ainda está desligado neste celular.');
-    }).catch(() => toast('Não foi possível ligar o aviso agora. Tente de novo.'));
+  // Chamado pelo app no fim das boas-vindas
+  window.__hora = () => {
+    inscreve(true).then(ok => { if (ok) toast('Pronto! A palavra chega todo dia às 7h.'); })
+      .catch(() => toast('Não foi possível ligar o aviso agora. Tente de novo.'));
   };
 
   // Convite na primeira tela: um toque liga o aviso, sem precisar procurar na aba Eu
@@ -90,7 +87,7 @@
     if (ligado || negado || localStorage.getItem('vinde__semconvite') || (!suporta && !iphone)) { c.innerHTML = ''; return; }
     c.innerHTML = `<div class="sec"><div class="card" style="padding:18px;display:grid;gap:12px">
       <p style="font-weight:600">Receba a palavra todo dia</p>
-      <p style="font-size:14px;color:var(--soft);line-height:1.5">${iphone ? 'No iPhone são dois toques, uma vez só: <b>Compartilhar</b> e depois <b>Adicionar à Tela de Início</b>. Abra pelo ícone e toque em Ativar.' : 'Ela chega no seu celular às ' + horaSalva() + ', mesmo com o app fechado.'}</p>
+      <p style="font-size:14px;color:var(--soft);line-height:1.5">${iphone ? 'No iPhone são dois toques, uma vez só: <b>Compartilhar</b> e depois <b>Adicionar à Tela de Início</b>. Abra pelo ícone e toque em Ativar.' : 'Ela chega no seu celular às 7h da manhã, mesmo com o app fechado.'}</p>
       ${iphone ? '' : '<button class="btn prim" id="pushLiga" style="height:50px">Ativar</button>'}
       ${instalar ? '<button class="btn leve" id="pushInstala" style="height:48px">Instalar o aplicativo</button>' : ''}
       <button id="pushNao" style="font-size:13px;color:var(--mute);height:32px">Agora não</button></div></div>`;
@@ -112,31 +109,24 @@
       return;
     }
     if (Notification.permission === 'granted' && localStorage.getItem('vinde__push')) {
-      box.innerHTML = p('Aviso ligado. A palavra chega no seu celular às ' + horaSalva() + '.') + btn('pushTeste', 'Enviar a palavra agora') + `<button id="pushDesliga" style="font-size:13px;color:var(--mute);height:36px;justify-self:start">Desligar o aviso</button>`;
+      box.innerHTML = p('Aviso ligado. A palavra chega sozinha no seu celular, todo dia às 7h.') + `<button id="pushDesliga" style="font-size:13px;color:var(--mute);height:36px;justify-self:start">Desligar o aviso</button>`;
       return;
     }
-    box.innerHTML = btn('pushLiga2', 'Receber a palavra no celular', true) + p('Todo dia, no horário escolhido acima, mesmo sem abrir o app.');
+    box.innerHTML = btn('pushLiga2', 'Receber a palavra no celular', true) + p('Toque uma vez só. Depois ela chega sozinha todo dia.');
   }
 
   document.addEventListener('click', e => {
-    if (e.target.closest('#pushTeste')) {
-      (async () => {
-        const r = reg || await pronto, s = r && await r.pushManager.getSubscription();
-        if (!s) return inscreve(horaSalva(), true);
-        await enviaAgora(s.endpoint); toast('Enviada. Ela chega em alguns segundos.');
-      })().catch(() => toast('Não foi possível enviar agora. Tente de novo.'));
-    }
-    else if (e.target.closest('#pushInstala')) { const i = instalar; instalar = null; if (i) i.prompt(); desenha(); }
+    if (e.target.closest('#pushInstala')) { const i = instalar; instalar = null; if (i) i.prompt(); desenha(); }
     else if (e.target.closest('#pushNao')) { try { localStorage.setItem('vinde__semconvite', '1'); } catch (x) {} convite(); }
     else if (e.target.closest('#pushLiga,#pushLiga2')) {
-      inscreve(horaSalva(), true).then(ok => { if (ok) toast('Pronto! A palavra chega às ' + horaSalva() + '.'); }).catch(() => toast('Não foi possível ligar o aviso agora. Tente de novo.'));
+      inscreve(true).then(ok => { if (ok) toast('Pronto! A palavra chega todo dia às 7h.'); }).catch(() => toast('Não foi possível ligar o aviso agora. Tente de novo.'));
     } else if (e.target.closest('#pushDesliga')) desativa();
   });
 
   const inicio = () => {
     desenha();
     // Mantém a inscrição em dia (o celular às vezes troca a chave)
-    if (suporta && Notification.permission === 'granted' && localStorage.getItem('vinde__push')) inscreve(horaSalva(), false).catch(() => {});
+    if (suporta && Notification.permission === 'granted' && localStorage.getItem('vinde__push')) inscreve(false).catch(() => {});
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', inicio); else inicio();
 })();

@@ -316,8 +316,7 @@ select,input[type=time]{height:46px;border-radius:14px;border:1px solid var(--li
 </div>
 <div class="sec">
 <h2 class="serif" style="font-size:27px">Palavra diária</h2>
-<label for="hora" style="font-size:14px;color:var(--mute)">Horário em que a palavra chega no seu celular</label>
-<input type="time" id="hora" value="06:30" required>
+<p style="font-size:14px;color:var(--mute)">Todos os dias às 7h da manhã, mesmo sem abrir o app.</p>
 <div id="pushBox" style="display:grid;gap:8px;margin-top:10px"></div>
 </div>
 <div class="sec">
@@ -832,7 +831,8 @@ bkInfo();
 let diario=ls.get('diario',[]);
 function ents(){$('#entradas').innerHTML=diario.slice().reverse().map(d=>`<div class="card ent"><span style="font-size:12px;color:var(--mute)">${d.q}</span><p style="white-space:pre-wrap"></p></div>`).join('');[...$('#entradas').querySelectorAll('p')].forEach((p,i)=>p.textContent=diario[diario.length-1-i].t)}
 $('#salvarDiario').onclick=()=>{const t=$('#diario').value.trim();if(!t)return toast('Escreva algo antes de guardar.');diario.push({t,q:new Date().toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'})});ls.set('diario',diario);$('#diario').value='';ents();toast('Guardado no seu diário.')};ents();
-$('#hora').value=ls.get('hora','06:30');$('#hora').onchange=e=>{if(!e.target.value){e.target.value=ls.get('hora','06:30');return}ls.set('hora',e.target.value);if(!window.__pushWeb)toast('A palavra chegará às '+e.target.value+'.');window.__falaHora=1;gancho('__hora',e.target.value);window.__falaHora=0};
+// A palavra chega sempre às 7h, para todos
+ls.set('hora','07:00');
 
 const ABAS=[['hoje','Hoje','M5 7 L12 19 L19 7'],['estudo','Bíblia','M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4z M20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z'],['milagres','Milagres','M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1 M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6z'],['mapa','Mapa','M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z M3 12h18 M12 3c3.5 3 3.5 15 0 18 M12 3c-3.5 3-3.5 15 0 18'],['jornadas','Jornadas','M4 19c3-5 6 1 9-5s4-6 7-9 M17 5h3v3'],['eu','Eu','M12 12a4 4 0 1 0 0-8a4 4 0 0 0 0 8z M5 20c1-4 4-6 7-6s6 2 7 6']];
 $('#abas').innerHTML=ABAS.map(a=>`<button data-a="${a[0]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${a[2]}"/></svg>${a[1]}</button>`).join('');
@@ -904,13 +904,13 @@ function saudar(){pvRender();const n=(ls.get('perfil',{})||{}).nome;$('#saud').t
 $('#guiaHoje').addEventListener('click',e=>{if(e.target.closest('#gHoje'))guia()});
 const OBJ=[['ler','Ler mais a Bíblia'],['orar','Orar mais'],['paz','Vencer a ansiedade'],['conhecer','Conhecer Jesus'],['familia','Fortalecer a família'],['jejum','Aprender a jejuar']];
 function boas(){let obj=[];$('#boasIn').innerHTML=`<div style="max-width:420px;margin:0 auto;padding:56px 24px 40px;display:grid;gap:22px"><svg width="40" height="46" viewBox="0 0 100 116" aria-hidden="true"><path d="M18 13 L33 13 L58.6 75.9 L85 13 L89 13 L53 94 L51 94 Z" fill="#B8913F"/><path d="M52 100 C52 100 46.5 106.4 46.5 109.4 A5.5 5.5 0 0 0 57.5 109.4 C57.5 106.4 52 100 52 100 Z" fill="#2E6A8E"/></svg>
-<div style="display:grid;gap:8px"><h1 class="serif" style="font-size:36px;line-height:1.08">Que bom ter você aqui.</h1><p style="font-size:15px;color:var(--soft);line-height:1.6">Três perguntas rápidas para o Vinde a Mim caminhar do seu jeito.</p></div>
+<div style="display:grid;gap:8px"><h1 class="serif" style="font-size:36px;line-height:1.08">Que bom ter você aqui.</h1><p style="font-size:15px;color:var(--soft);line-height:1.6">Duas perguntas rápidas para o Vinde a Mim caminhar do seu jeito.</p></div>
 <label style="display:grid;gap:8px"><span style="font-size:14px;font-weight:600">Como você gosta de ser chamado?</span><input id="bNome" type="text" maxlength="30" placeholder="Seu nome" style="height:52px;border-radius:16px;border:1px solid var(--line);background:#fff;padding:0 16px;font:16px Inter,sans-serif;color:var(--ink)"></label>
 <div style="display:grid;gap:10px"><span style="font-size:14px;font-weight:600">O que você mais quer agora?</span><div class="jtipos" id="bObj">${OBJ.map(o=>`<button data-ob="${o[0]}" aria-pressed="false">${o[1]}</button>`).join('')}</div></div>
-<label style="display:grid;gap:8px"><span style="font-size:14px;font-weight:600">Que horas a palavra deve chegar?</span><input type="time" id="bHora" value="06:30" required></label>
+<p style="font-size:14px;color:var(--soft);line-height:1.5">A palavra chega todos os dias às 7h da manhã. Quando o celular perguntar, toque em <b>Permitir</b>.</p>
 <button class="btn prim" id="bOk" style="height:56px;font-size:16px">Começar</button><button id="bPula" style="font-size:13px;color:var(--mute);height:36px">Agora não</button></div>`;$('#boas').classList.add('on');
 $('#bObj').onclick=e=>{const b=e.target.closest('[data-ob]');if(!b)return;const k=b.dataset.ob;obj=obj.includes(k)?obj.filter(x=>x!==k):[...obj,k];b.setAttribute('aria-pressed',obj.includes(k))};
-const fim=()=>{if(!$('#bHora').value)$('#bHora').value='06:30';ls.set('perfil',{nome:$('#bNome').value.trim(),obj,hora:$('#bHora').value});ls.set('hora',$('#bHora').value);gancho('__hora',$('#bHora').value);$('#hora').value=$('#bHora').value;$('#boas').classList.remove('on');saudar()};
+const fim=()=>{ls.set('perfil',{nome:$('#bNome').value.trim(),obj});gancho('__hora','07:00');$('#boas').classList.remove('on');saudar()};
 $('#bOk').onclick=()=>{fim();const n=$('#bNome').value.trim();toast(n?'Seja bem-vindo, '+n.split(' ')[0]+'!':'Seja bem-vindo!')};$('#bPula').onclick=fim}
 // ---------- estudo entry buttons
 $('#dMil').onclick=()=>ir('milagres');$('#dGuia').onclick=guia;$('#dBusca').onclick=busca;$('#dGrif').onclick=grifos;$('#dPlano').onclick=()=>{jSel=-1;jor();ir('jornadas');setTimeout(()=>$('#plano').scrollIntoView({block:'center'}),80)};
