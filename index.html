@@ -295,12 +295,12 @@ select,input[type=time]{height:46px;border-radius:14px;border:1px solid var(--li
 </style>
 <div class="topo"><div><p class="kick">Eu</p><h1>Sua caminhada</h1></div></div>
 <div id="conta"></div>
-<div class="card" id="backup" style="padding:18px;display:grid;gap:10px;margin-bottom:8px">
-<div style="display:flex;align-items:center;gap:12px"><span style="width:42px;height:42px;border-radius:14px;background:#F6EEDD;display:flex;align-items:center;justify-content:center;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B8913F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span style="flex:1;display:grid;gap:2px"><span style="font-weight:600">Cópia de segurança</span><span style="font-size:13px;color:var(--mute);line-height:1.4" id="bkInfo">Guarde sua caminhada num arquivo para não perder nada se trocar ou formatar o celular.</span></span></div>
+<div id="euStats"></div>
+<div class="card" id="backup" style="padding:18px;display:grid;gap:10px;margin-top:12px">
+<div style="display:flex;align-items:center;gap:12px"><span style="width:42px;height:42px;border-radius:14px;background:#F6EEDD;display:flex;align-items:center;justify-content:center;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#B8913F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span style="flex:1;display:grid;gap:2px"><span style="font-weight:600">Cópia de segurança (opcional)</span><span style="font-size:13px;color:var(--mute);line-height:1.4" id="bkInfo">Sua caminhada já é salva sozinha neste celular. O arquivo só serve para levar tudo a outro aparelho.</span></span></div>
 <div style="display:flex;gap:8px"><button class="btn prim" id="bkSalva" style="flex:1;height:46px">Salvar cópia</button><button class="btn leve" id="bkRestaura" style="flex:1;height:46px">Restaurar</button></div>
 <input type="file" id="bkArq" accept=".json,application/json" hidden>
 </div>
-<div id="euStats"></div>
 <div class="sec">
 <h2 class="serif" style="font-size:27px">Meus pedidos de oração</h2>
 <p style="font-size:14px;color:var(--mute);margin-top:-4px">Anote, ore todos os dias e marque quando Deus responder.</p>
@@ -503,6 +503,9 @@ function pintaCeu(el,n,a){el.style.background=ceuCss();let s='';for(let i=0;i<n;
 $('#hojeData').textContent=hoje.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});$('#stData').textContent='Hoje · '+hoje.toLocaleDateString('pt-BR',{day:'numeric',month:'long'});
 
 pintaCeu($('#heroCeu'),10,4);
+// App reaberto em outro dia sem recarregar: traz a palavra nova (sem perder texto que a pessoa esteja escrevendo)
+function viraDia(){if(document.visibilityState!=='visible'||new Date().toDateString()===hoje.toDateString())return;if(['#diario','#pedTxt'].some(q=>$(q)&&$(q).value.trim()))return;location.reload()}
+document.addEventListener('visibilitychange',viraDia);addEventListener('pageshow',viraDia);setInterval(viraDia,60000);
 function heroTxt(){$('#heroVerso').textContent='“'+D.v[versao]+'”';$('#heroRef').textContent=D.ref.toUpperCase()+' · '+versao}
 heroTxt();
 
@@ -536,7 +539,7 @@ function luz(){const n=seq(),hj=lidos.includes(nDia),tot=new Set(lidos).size;
 const sc=hj?.75+Math.min(n,30)/30*.45:n>0?.5:.3;
 const prox=MARCOS.find(m=>m[0]>n);
 const dias=Array.from({length:7},(_,k)=>{const d=nDia-6+k,dt=new Date(hoje.getTime()-(6-k)*864e5);return `<span><i class="${lidos.includes(d)?'on':''} ${d===nDia?'hj':''}">${lidos.includes(d)?'<svg width="12" height="14" viewBox="0 0 24 28"><path d="M12 2 C16 9 19 12 19 17 A7 7 0 0 1 5 17 C5 12 8 9 12 2Z" fill="#C9822B"/></svg>':''}</i>${'DSTQQSS'[dt.getDay()]}</span>`}).join('');
-$('#cand').innerHTML=`<div class="cTop"><span class="lampa">${lampSvg(sc,hj||n>0)}</span><span style="display:grid;gap:4px"><span class="kick">Sua candeia</span><span class="serif" style="font-size:25px;font-weight:600;line-height:1.1">${hj?(n===1?'1 dia de luz':n+' dias seguidos'):n>0?'Não deixe a luz apagar':'Acenda sua candeia'}</span><span style="font-size:14px;color:var(--mute);line-height:1.45">${hj?'Palavra de hoje lida. Volte amanhã para manter a chama acesa.':n>0?'Você está há '+n+(n===1?' dia':' dias')+' seguidos. Leia hoje para continuar.':'Leia a palavra de hoje e marque como lida. A chama cresce a cada dia.'}</span></span></div>
+$('#cand').innerHTML=`<div class="cTop"><span class="lampa">${lampSvg(sc,hj||n>0)}</span><span style="display:grid;gap:4px"><span class="kick">Sua candeia</span><span class="serif" style="font-size:25px;font-weight:600;line-height:1.1">${hj?(n===1?'1 dia de luz':n+' dias seguidos'):n>0?'Não deixe a luz apagar':'Acenda sua candeia'}</span><span style="font-size:14px;color:var(--mute);line-height:1.45">${hj?'Palavra de hoje lida. Volte amanhã para manter a chama acesa.':n>0?'Você está há '+n+(n===1?' dia':' dias')+' seguidos. Leia hoje para continuar.':'Leia a palavra de hoje e ela é marcada sozinha. A chama cresce a cada dia.'}</span></span></div>
 <div class="semana">${dias}</div>
 ${prox?`<div class="marco"><span>Próximo marco: <b style="color:var(--ink);font-weight:600">${prox[1]}</b> · faltam ${prox[0]-n} ${prox[0]-n===1?'dia':'dias'}</span><span class="bar"><i style="width:${n/prox[0]*100}%;background:var(--ouro)"></i></span></div>`:''}
 <button class="btn prim liBtn ${hj?'feito':''}" id="liBtn">${hj?'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Palavra de hoje lida':'Li a Palavra de hoje'}</button>
@@ -558,6 +561,7 @@ function slide(){const L=SL(),s=L[si];$('#barras').innerHTML=L.map((_,i)=>`<span
 const vs=s.vers&&Object.keys(D.v).length>1?`<div class="vers">${Object.keys(D.v).map(k=>`<button data-v="${k}" aria-pressed="${k===versao}">${k}</button>`).join('')}</div>`:'';
 const fim=s.fim?`<button class="btn prim liBtn ${lidos.includes(nDia)?'feito':''}" id="stLido" style="pointer-events:auto;margin-top:8px">${lidos.includes(nDia)?'Palavra de hoje lida':'Marcar como lida'}</button>`:'';
 $('#slide').innerHTML=`<div class="slide"><p class="kick">${s.k}</p><p class="g">${s.g}</p><p class="p">${s.p}</p>${vs}${fim}</div>`;
+if(si>=2&&!lidos.includes(nDia)){marcaLido();const lb=$('#stLido');if(lb){lb.classList.add('feito');lb.textContent='Palavra de hoje lida'}}
 clearTimeout(stT);if(si<L.length-1)stT=setTimeout(prox,9000)}
 function prox(){if(si<SL().length-1){si++;slide()}else fechaSt()}
 function fechaSt(){clearTimeout(stT);$('#stories').classList.remove('on');try{speechSynthesis.cancel()}catch(e){}}
@@ -813,7 +817,7 @@ continua();
 $('#lerCap').onclick=()=>abreRef(D.ref);
 // ---------- cópia de segurança (funciona sem conta)
 function bkDados(){const o={app:'vinde-a-mim',versao:1,em:new Date().toISOString(),dados:{}};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('vinde_')&&!k.startsWith('vinde__')){try{o.dados[k.slice(6)]=JSON.parse(localStorage.getItem(k))}catch(e){}}}return o}
-function bkInfo(){const u=ls.get('bk_ultimo',null),el=$('#bkInfo');if(!el)return;el.textContent=u?'Última cópia salva em '+new Date(u).toLocaleDateString('pt-BR',{day:'numeric',month:'long'})+'. Salve de novo de vez em quando.':'Guarde sua caminhada num arquivo para não perder nada se trocar ou formatar o celular.'}
+function bkInfo(){const u=ls.get('bk_ultimo',null),el=$('#bkInfo');if(!el)return;el.textContent=u?'Última cópia salva em '+new Date(u).toLocaleDateString('pt-BR',{day:'numeric',month:'long'})+'. Sua caminhada continua sendo salva sozinha neste celular.':'Sua caminhada já é salva sozinha neste celular. O arquivo só serve para levar tudo a outro aparelho.'}
 $('#bkSalva').onclick=async()=>{const o=bkDados(),txt=JSON.stringify(o),nome='vinde-a-mim-copia-'+new Date().toISOString().slice(0,10)+'.json';
 try{const f=new File([txt],nome,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Cópia do Vinde a Mim'});ls.set('bk_ultimo',Date.now());bkInfo();return toast('Cópia pronta. Guarde no Drive, iCloud ou WhatsApp.')}}catch(e){if(e&&e.name==='AbortError')return}
 if(window.__salvaArquivo&&await window.__salvaArquivo(nome,txt)){ls.set('bk_ultimo',Date.now());bkInfo();return}
